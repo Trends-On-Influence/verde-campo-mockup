@@ -1505,6 +1505,18 @@ html, body {
 .mb-16 { margin-bottom: 16px; }
 .mb-20 { margin-bottom: 20px; }
 .mb-24 { margin-bottom: 24px; }
+
+/* TOAST NOTIFICATION */
+.mock-toast {
+  position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--verde-dark); color: white; padding: 14px 28px; border-radius: 12px;
+  font-size: 13.5px; font-weight: 700; font-family: 'Nunito', sans-serif;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18); z-index: 10000;
+  opacity: 0; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none; display: flex; align-items: center; gap: 10px;
+  max-width: 420px; text-align: center; backdrop-filter: blur(8px);
+}
+.mock-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -2021,7 +2033,7 @@ html, body {
             <div class="banner-desc">Publique receitas usando produtos Verde Campo com a hashtag oficial e concorra ao Kit Exclusivo Verão 2027. 1.247 participantes inscritas!</div>
             <div class="banner-actions">
               <button class="banner-btn-white" onclick="goTo('gamificacao')">Ver desafio completo</button>
-              <button class="banner-btn-outline">Regras e prêmios</button>
+              <button class="banner-btn-outline" onclick="mockAction('Regulamento do desafio aberto!')">Regras e prêmios</button>
             </div>
           </div>
           <div class="banner-countdown">
@@ -2144,7 +2156,7 @@ html, body {
                   <div style="font-size:14px;font-weight:800;color:var(--text-primary);margin:4px 0">Nutrição e Lactose: mitos e verdades</div>
                   <div style="font-size:12px;color:var(--text-secondary)">15 jan 2027 · 19h · Online gratuito</div>
                   <div style="font-size:11.5px;color:var(--gray-500);margin-top:4px">Palestrante: Dr. Ricardo Aguiar (USP)</div>
-                  <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%;justify-content:center">Inscrever-se gratuitamente</button>
+                  <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%;justify-content:center"onclick="mockAction('Inscrição realizada com sucesso! 🎉')">Inscrever-se gratuitamente</button>
                 </div>
               </div>
             </div>
@@ -2400,7 +2412,7 @@ html, body {
       <header class="app-header">
         <div><div class="header-title">Mapeamento Regional</div><div class="header-subtitle">Visualize nutricionistas por todo o Brasil</div></div>
         <div class="header-actions">
-          <button class="btn btn-secondary btn-sm">⬇ Exportar CSV</button>
+          <button class="btn btn-secondary btn-sm"onclick="mockAction('Exportando 2.847 nutricionistas para CSV...')">⬇ Exportar CSV</button>
           <div class="header-notif"><span>🔔</span><div class="notif-dot"></div></div>
           <div class="header-avatar-btn"><div class="h-avatar">RO</div><span class="h-avatar-name">Dra. Renata</span></div>
         </div>
@@ -2512,7 +2524,7 @@ html, body {
                 <div class="filter-label">Nível na plataforma</div>
                 <select class="filter-select"><option>Todos</option><option>🌳 Árvore</option><option>🍊 Fruto</option><option>🌸 Flor</option></select>
               </div>
-              <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px">Aplicar filtros</button>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px"onclick="mockAction('Filtros aplicados — 847 resultados')">Aplicar filtros</button>
             </div>
 
             <div class="result-counter">
@@ -2607,7 +2619,7 @@ html, body {
               <div><div style="font-size:12px;font-weight:800">Equipe Verde Campo</div><div style="font-size:11px;color:var(--gray-400)">8 jan 2027 · 15 min de leitura</div></div>
               <span class="tag tag-verde" style="margin-left:auto">Ciência</span>
             </div>
-            <button class="btn btn-primary btn-sm">Ler agora →</button>
+            <button class="btn btn-primary btn-sm"onclick="mockAction('Abrindo artigo completo...')">Ler agora →</button>
           </div>
         </div>
 
@@ -2680,7 +2692,7 @@ html, body {
         <!-- Trilhas -->
         <div class="section-header">
           <span class="section-title">🎓 Trilhas de Conhecimento</span>
-          <button class="section-action">Ver todas →</button>
+          <button class="section-action" onclick="mockAction('Carregando todas as trilhas...')">Ver todas →</button>
         </div>
         <div class="trilha-grid">
           <div class="trilha-card">
@@ -2690,7 +2702,7 @@ html, body {
             </div>
             <div class="trilha-progress-info"><span class="trilha-pct">75% concluída</span><span class="trilha-status">6/8 módulos</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
-            <div class="trilha-footer"><span class="cert-badge">🏅 Certificado disponível</span><button class="btn btn-primary btn-sm">Continuar →</button></div>
+            <div class="trilha-footer"><span class="cert-badge">🏅 Certificado disponível</span><button class="btn btn-primary btn-sm" onclick="mockAction('Continuando trilha de conhecimento...')">Continuar →</button></div>
           </div>
           <div class="trilha-card">
             <div class="trilha-header">
@@ -2699,7 +2711,7 @@ html, body {
             </div>
             <div class="trilha-progress-info"><span class="trilha-pct">33% concluída</span><span class="trilha-status">4/12 módulos</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
-            <div class="trilha-footer"><span class="cert-badge">🏅 Em andamento</span><button class="btn btn-primary btn-sm">Continuar →</button></div>
+            <div class="trilha-footer"><span class="cert-badge">🏅 Em andamento</span><button class="btn btn-primary btn-sm" onclick="mockAction('Continuando trilha de conhecimento...')">Continuar →</button></div>
           </div>
           <div class="trilha-card">
             <div class="trilha-header">
@@ -2708,7 +2720,7 @@ html, body {
             </div>
             <div class="trilha-progress-info"><span class="trilha-pct">0% — Nova!</span><span class="trilha-status">0/10 módulos</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
-            <div class="trilha-footer"><span class="cert-badge">🆕 Lançamento jan/2027</span><button class="btn btn-secondary btn-sm">Começar →</button></div>
+            <div class="trilha-footer"><span class="cert-badge">🆕 Lançamento jan/2027</span><button class="btn btn-secondary btn-sm" onclick="mockAction('Trilha iniciada! Bons estudos 🎓')">Começar →</button></div>
           </div>
           <div class="trilha-card">
             <div class="trilha-header">
@@ -2717,7 +2729,7 @@ html, body {
             </div>
             <div class="trilha-progress-info"><span class="trilha-pct">100% concluída ✓</span><span class="trilha-status">6/6 módulos</span></div>
             <div class="progress-bar"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,#22c55e,#16a34a)"></div></div>
-            <div class="trilha-footer"><span class="cert-badge" style="color:#22c55e">✓ Certificado emitido</span><button class="btn btn-secondary btn-sm">Ver certificado</button></div>
+            <div class="trilha-footer"><span class="cert-badge" style="color:#22c55e">✓ Certificado emitido</span><button class="btn btn-secondary btn-sm" onclick="mockAction('Certificado de Nutrição Clínica Avançada aberto')">Ver certificado</button></div>
           </div>
         </div>
       </div>
@@ -2760,7 +2772,7 @@ html, body {
       <header class="app-header">
         <div><div class="header-title">Monitoramento Instagram</div><div class="header-subtitle">Influência, menções e engajamento das nutricionistas</div></div>
         <div class="header-actions">
-          <button class="btn btn-secondary btn-sm">+ Adicionar perfil</button>
+          <button class="btn btn-secondary btn-sm"onclick="mockAction('Formulário de vinculação de Instagram aberto')">+ Adicionar perfil</button>
           <div class="header-notif"><span>🔔</span><div class="notif-dot"></div></div>
           <div class="header-avatar-btn"><div class="h-avatar">RO</div><span class="h-avatar-name">Dra. Renata</span></div>
         </div>
@@ -2780,10 +2792,10 @@ html, body {
               <span class="tag tag-coral">4 novos</span>
             </div>
             <div class="mb-20">
-              <div class="ig-alert"><div class="ig-alert-icon">📣</div><div><div class="ig-alert-text"><strong>@renata.nutri</strong> mencionou Verde Campo espontaneamente em post sobre Iogurte A2 — 2.847 curtidas, 234 comentários</div><div class="ig-alert-time">Há 2 horas</div></div><button class="ig-alert-btn">Ver post</button></div>
-              <div class="ig-alert"><div class="ig-alert-icon">🌟</div><div><div class="ig-alert-text"><strong>@camilasantosnutri</strong> publicou stories do Kit Verão 2027 recebido — alcance estimado: 42.000 pessoas</div><div class="ig-alert-time">Há 5 horas</div></div><button class="ig-alert-btn">Ver post</button></div>
-              <div class="ig-alert" style="background:#f0faf9;border-color:rgba(0,97,92,0.2)"><div class="ig-alert-icon">🎯</div><div><div class="ig-alert-text"><strong>@julianacostanutri</strong> atingiu 22.000 seguidores — elegível para campanha de nano-influencer Verde Campo</div><div class="ig-alert-time">Há 8 horas</div></div><button class="ig-alert-btn" style="color:var(--verde);border-color:rgba(0,97,92,0.2)">Contatar</button></div>
-              <div class="ig-alert"><div class="ig-alert-icon">📈</div><div><div class="ig-alert-text"><strong>@bia.nutriestetica</strong> crescimento de 15% nos seguidores em 7 dias após post com Requeijão Lacfree</div><div class="ig-alert-time">Há 1 dia</div></div><button class="ig-alert-btn">Ver perfil</button></div>
+              <div class="ig-alert"><div class="ig-alert-icon">📣</div><div><div class="ig-alert-text"><strong>@renata.nutri</strong> mencionou Verde Campo espontaneamente em post sobre Iogurte A2 — 2.847 curtidas, 234 comentários</div><div class="ig-alert-time">Há 2 horas</div></div><button class="ig-alert-btn" onclick="mockAction('Abrindo post no Instagram...')">Ver post</button></div>
+              <div class="ig-alert"><div class="ig-alert-icon">🌟</div><div><div class="ig-alert-text"><strong>@camilasantosnutri</strong> publicou stories do Kit Verão 2027 recebido — alcance estimado: 42.000 pessoas</div><div class="ig-alert-time">Há 5 horas</div></div><button class="ig-alert-btn" onclick="mockAction('Abrindo post no Instagram...')">Ver post</button></div>
+              <div class="ig-alert" style="background:#f0faf9;border-color:rgba(0,97,92,0.2)"><div class="ig-alert-icon">🎯</div><div><div class="ig-alert-text"><strong>@julianacostanutri</strong> atingiu 22.000 seguidores — elegível para campanha de nano-influencer Verde Campo</div><div class="ig-alert-time">Há 8 horas</div></div><button class="ig-alert-btn" style="color:var(--verde);border-color:rgba(0,97,92,0.2)"onclick="mockAction('Mensagem de contato enviada!')">Contatar</button></div>
+              <div class="ig-alert"><div class="ig-alert-icon">📈</div><div><div class="ig-alert-text"><strong>@bia.nutriestetica</strong> crescimento de 15% nos seguidores em 7 dias após post com Requeijão Lacfree</div><div class="ig-alert-time">Há 1 dia</div></div><button class="ig-alert-btn"onclick="mockAction('Perfil da nutricionista aberto')">Ver perfil</button></div>
             </div>
 
             <div class="ig-chart-wrap">
@@ -2879,7 +2891,7 @@ html, body {
       <header class="app-header">
         <div><div class="header-title">Product Seeding</div><div class="header-subtitle">Gestão de campanhas de envio de produtos Verde Campo</div></div>
         <div class="header-actions">
-          <button class="btn btn-primary btn-sm">+ Nova campanha</button>
+          <button class="btn btn-primary btn-sm"onclick="mockAction('Assistente de criação de campanha aberto')">+ Nova campanha</button>
           <div class="header-notif"><span>🔔</span><div class="notif-dot"></div></div>
           <div class="header-avatar-btn"><div class="h-avatar">RO</div><span class="h-avatar-name">Dra. Renata</span></div>
         </div>
@@ -3054,16 +3066,16 @@ html, body {
           <div>
             <div class="section-header">
               <span class="section-title">👩‍⚕️ Nutricionistas recentes</span>
-              <button class="section-action">Ver todas →</button>
+              <button class="section-action" onclick="mockAction('Carregando todas as trilhas...')">Ver todas →</button>
             </div>
             <div class="ranking-table-wrap">
               <table class="data-table">
                 <thead><tr><th>Profissional</th><th>Estado</th><th>Especialidade</th><th>Nível</th><th>Ações</th></tr></thead>
                 <tbody>
-                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-verde">MF</div><div><div style="font-weight:700;font-size:13px">Dra. Marina Ferreira</div><div style="font-size:11px;color:var(--gray-400)">08/01/2027</div></div></div></td><td>SP</td><td><span class="tag tag-verde">Clínica</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px">Ver perfil</button></td></tr>
-                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-teal">KA</div><div><div style="font-weight:700;font-size:13px">Dra. Karen Almeida</div><div style="font-size:11px;color:var(--gray-400)">07/01/2027</div></div></div></td><td>RJ</td><td><span class="tag tag-orange">Esportiva</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px">Ver perfil</button></td></tr>
-                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-blue">PA</div><div><div style="font-weight:700;font-size:13px">Dra. Patrícia Andrade</div><div style="font-size:11px;color:var(--gray-400)">07/01/2027</div></div></div></td><td>MG</td><td><span class="tag tag-purple">Funcional</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px">Ver perfil</button></td></tr>
-                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-purple">SR</div><div><div style="font-weight:700;font-size:13px">Dra. Sandra Ribeiro</div><div style="font-size:11px;color:var(--gray-400)">06/01/2027</div></div></div></td><td>BA</td><td><span class="tag tag-pink">Estética</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px">Ver perfil</button></td></tr>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-verde">MF</div><div><div style="font-weight:700;font-size:13px">Dra. Marina Ferreira</div><div style="font-size:11px;color:var(--gray-400)">08/01/2027</div></div></div></td><td>SP</td><td><span class="tag tag-verde">Clínica</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px"onclick="mockAction('Perfil da nutricionista aberto')">Ver perfil</button></td></tr>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-teal">KA</div><div><div style="font-weight:700;font-size:13px">Dra. Karen Almeida</div><div style="font-size:11px;color:var(--gray-400)">07/01/2027</div></div></div></td><td>RJ</td><td><span class="tag tag-orange">Esportiva</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px"onclick="mockAction('Perfil da nutricionista aberto')">Ver perfil</button></td></tr>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-blue">PA</div><div><div style="font-weight:700;font-size:13px">Dra. Patrícia Andrade</div><div style="font-size:11px;color:var(--gray-400)">07/01/2027</div></div></div></td><td>MG</td><td><span class="tag tag-purple">Funcional</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px"onclick="mockAction('Perfil da nutricionista aberto')">Ver perfil</button></td></tr>
+                  <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm avatar-purple">SR</div><div><div style="font-weight:700;font-size:13px">Dra. Sandra Ribeiro</div><div style="font-size:11px;color:var(--gray-400)">06/01/2027</div></div></div></td><td>BA</td><td><span class="tag tag-pink">Estética</span></td><td>🌱</td><td><button class="btn btn-secondary btn-sm" style="font-size:11px"onclick="mockAction('Perfil da nutricionista aberto')">Ver perfil</button></td></tr>
                 </tbody>
               </table>
             </div>
@@ -3131,7 +3143,7 @@ html, body {
       <header class="app-header">
         <div><div class="header-title">Fórum & Comunidade</div><div class="header-subtitle">3.891 discussões · 26.000+ membros ativos</div></div>
         <div class="header-actions">
-          <button class="btn btn-primary btn-sm">+ Criar tópico</button>
+          <button class="btn btn-primary btn-sm"onclick="mockAction('Editor de novo tópico aberto')">+ Criar tópico</button>
           <div class="header-notif"><span>🔔</span><div class="notif-dot"></div></div>
           <div class="header-avatar-btn"><div class="h-avatar">RO</div><span class="h-avatar-name">Dra. Renata</span></div>
         </div>
@@ -3267,9 +3279,9 @@ html, body {
                   </div>
                   <div class="reply-text">Renata, ótima questão! Uso esse combo há 6 meses com minhas pacientes. O A2 tem a vantagem de ser melhor tolerado, o que melhora a adesão ao protocolo. Para osteoporose, combino 10g de colágeno hidrolisado tipo II no café da manhã com 170g de Iogurte Natural A2 Verde Campo no lanche. Resultados na densidade óssea têm sido muito positivos nos acompanhamentos do DEXA.</div>
                   <div class="reply-actions">
-                    <button class="reply-action-btn">👍 23 curtidas</button>
-                    <button class="reply-action-btn">💬 Responder</button>
-                    <button class="reply-action-btn">🔗 Citar</button>
+                    <button class="reply-action-btn" onclick="mockAction('Curtida adicionada! 👍')">👍 23 curtidas</button>
+                    <button class="reply-action-btn" onclick="mockAction('Editor de resposta aberto')">💬 Responder</button>
+                    <button class="reply-action-btn" onclick="mockAction('Citação copiada')">🔗 Citar</button>
                   </div>
                 </div>
               </div>
@@ -3282,9 +3294,9 @@ html, body {
                   </div>
                   <div class="reply-text">Complementando o que a Camila disse: pela literatura, a co-ingestão de vitamina C potencializa a absorção do colágeno. Sugiro adicionar um kiwi ou suco de acerola junto com o iogurte. Também recomendo verificar os níveis de vitamina D da paciente — a deficiência prejudica tanto a absorção de cálcio quanto a síntese de colágeno. Verde Campo tem um artigo excelente sobre isso na biblioteca da plataforma!</div>
                   <div class="reply-actions">
-                    <button class="reply-action-btn">👍 18 curtidas</button>
-                    <button class="reply-action-btn">💬 Responder</button>
-                    <button class="reply-action-btn">🔗 Citar</button>
+                    <button class="reply-action-btn" onclick="mockAction('Curtida adicionada! 👍')">👍 18 curtidas</button>
+                    <button class="reply-action-btn" onclick="mockAction('Editor de resposta aberto')">💬 Responder</button>
+                    <button class="reply-action-btn" onclick="mockAction('Citação copiada')">🔗 Citar</button>
                   </div>
                 </div>
               </div>
@@ -3294,7 +3306,7 @@ html, body {
                   <div style="flex:1">
                     <textarea style="width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'Nunito',sans-serif;font-size:13px;resize:none;height:72px;outline:none;color:var(--text-primary);" placeholder="Adicionar uma resposta ao tópico..."></textarea>
                     <div style="display:flex;justify-content:flex-end;margin-top:8px">
-                      <button class="btn btn-primary btn-sm">Publicar resposta</button>
+                      <button class="btn btn-primary btn-sm"onclick="mockAction('Resposta publicada com sucesso! 💬')">Publicar resposta</button>
                     </div>
                   </div>
                 </div>
@@ -3503,6 +3515,25 @@ function selectState(el) {
   var l = document.getElementById('mapa-counter-label');
   if (c) c.textContent = d.count;
   if (l) l.innerHTML = 'nutricionistas encontradas<br>em <strong>' + state + '</strong>';
+}
+
+/* ============================================================
+   MOCK ACTION (toast feedback for prototype buttons)
+   ============================================================ */
+var toastEl = null;
+var toastTimer = null;
+function mockAction(msg) {
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.className = 'mock-toast';
+    document.body.appendChild(toastEl);
+  }
+  clearTimeout(toastTimer);
+  toastEl.classList.remove('show');
+  toastEl.innerHTML = '✅ ' + msg;
+  void toastEl.offsetWidth;
+  toastEl.classList.add('show');
+  toastTimer = setTimeout(function() { toastEl.classList.remove('show'); }, 2800);
 }
 
 /* ============================================================
