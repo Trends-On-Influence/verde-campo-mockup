@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Nutri — Plataforma Verde Campo | Mockup Interativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* TrendsOn */
+  --ts-coral: #e76066;
+  --ts-coral-light: #ef8f93;
+  --ts-coral-dark: #d04a50;
+  --ts-bg: #242426;
+  --ts-surface: #1a1a1a;
+  --ts-border: #333;
+  --ts-text: #ffffff;
+  --ts-muted: #b0b0b0;
+
+  /* Verde Campo */
+  --vc-green: #3FAE29;
+  --vc-green-dark: #2d8a1e;
+  --vc-green-light: #5cc847;
+  --vc-blue: #00ADD7;
+  --vc-yellow: #FFDA00;
+
+  /* Platform palette (fusion) */
+  --primary: #3FAE29;
+  --primary-dark: #2d8a1e;
+  --primary-light: #e8f5e3;
+  --accent: #00ADD7;
+  --accent2: #e76066;
+  --bg-light: #f8faf7;
+  --bg-white: #ffffff;
+  --bg-card: #ffffff;
+  --text-dark: #1a2e1a;
+  --text-body: #3a4a3a;
+  --text-muted: #7a8a7a;
+  --border-light: #e0e8de;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg-light); color: var(--text-body); }
+
+/* ============ NAV ============ */
+.mockup-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--ts-bg);
+  border-bottom: 3px solid var(--primary);
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.mockup-nav .brand {
+  display: flex; align-items: center; gap: 12px;
+}
+.mockup-nav .brand-logo {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--vc-green-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: #fff;
+}
+.mockup-nav .brand-name {
+  color: var(--ts-text); font-weight: 700; font-size: 18px;
+}
+.mockup-nav .brand-name span { color: var(--primary); }
+.mockup-nav .nav-links {
+  display: flex; gap: 4px;
+}
+.mockup-nav .nav-links button {
+  background: transparent; border: none; color: var(--ts-muted);
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  transition: all 0.2s;
+}
+.mockup-nav .nav-links button:hover,
+.mockup-nav .nav-links button.active {
+  background: rgba(63,174,41,0.15); color: var(--primary);
+}
+.mockup-badge {
+  background: var(--accent2); color: #fff; font-size: 11px;
+  font-weight: 700; padding: 4px 10px; border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ============ SCREENS ============ */
+.screen { display: none; padding-top: 80px; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ============ HERO / LANDING ============ */
+.hero {
+  background: linear-gradient(170deg, #1a3a1a 0%, #0d1f0d 50%, var(--ts-bg) 100%);
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; overflow: hidden; padding-top: 60px;
+}
+.hero::before {
+  content: ''; position: absolute; top: -40%; right: -20%;
+  width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(63,174,41,0.15), transparent 70%);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -30%; left: -10%;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,173,215,0.1), transparent 70%);
+}
+.hero-content {
+  max-width: 1200px; margin: 0 auto; padding: 60px 40px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center; position: relative; z-index: 2;
+}
+.hero-text h1 {
+  font-size: 52px; font-weight: 900; color: #fff;
+  line-height: 1.1; margin-bottom: 20px;
+}
+.hero-text h1 .highlight { color: var(--primary); }
+.hero-text p {
+  font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.7;
+  margin-bottom: 32px;
+}
+.hero-stats {
+  display: flex; gap: 32px; margin-bottom: 40px;
+}
+.hero-stat-item {
+  text-align: center;
+}
+.hero-stat-item .number {
+  font-size: 36px; font-weight: 900; color: var(--primary);
+}
+.hero-stat-item .label {
+  font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--primary); color: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 700;
+  padding: 14px 32px; border: none; border-radius: 50px;
+  cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(63,174,41,0.4);
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 700;
+  padding: 14px 32px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50px;
+  cursor: pointer; transition: all 0.3s; margin-left: 12px;
+}
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Hero Phone Mockup */
+.hero-phone {
+  display: flex; justify-content: center;
+}
+.phone-frame {
+  width: 300px; height: 620px;
+  background: #111; border-radius: 40px;
+  border: 4px solid #333;
+  overflow: hidden; position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.phone-notch {
+  width: 120px; height: 28px; background: #111;
+  border-radius: 0 0 16px 16px; margin: 0 auto;
+  position: relative; z-index: 2;
+}
+.phone-screen {
+  background: var(--bg-white); height: calc(100% - 28px);
+  padding: 16px; overflow: hidden;
+}
+.phone-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.phone-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; font-size: 16px;
+}
+.phone-greeting {
+  font-size: 14px; color: var(--text-muted);
+}
+.phone-greeting strong {
+  display: block; font-size: 18px; color: var(--text-dark);
+}
+.phone-banner {
+  background: linear-gradient(135deg, var(--primary), var(--vc-green-dark));
+  border-radius: 14px; padding: 16px; margin-bottom: 14px;
+  color: #fff; position: relative; overflow: hidden;
+}
+.phone-banner::after {
+  content: ''; position: absolute; right: -20px; top: -20px;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.phone-banner h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.phone-banner p { font-size: 11px; opacity: 0.85; }
+.phone-progress-bar {
+  height: 4px; background: rgba(255,255,255,0.2);
+  border-radius: 4px; margin-top: 8px;
+}
+.phone-progress-fill {
+  height: 100%; width: 65%; background: #fff;
+  border-radius: 4px;
+}
+.phone-section-title {
+  font-size: 13px; font-weight: 700; color: var(--text-dark);
+  margin-bottom: 10px;
+}
+.phone-cards {
+  display: flex; gap: 10px; margin-bottom: 14px;
+}
+.phone-card {
+  flex: 1; background: var(--bg-light); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+.phone-card-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(63,174,41,0.12); margin: 0 auto 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.phone-card-label {
+  font-size: 10px; font-weight: 600; color: var(--text-muted);
+}
+.phone-feed-item {
+  display: flex; gap: 10px; align-items: center;
+  padding: 10px; background: var(--bg-light);
+  border-radius: 10px; margin-bottom: 8px;
+}
+.phone-feed-thumb {
+  width: 44px; height: 44px; border-radius: 8px;
+  background: linear-gradient(135deg, #e8f5e3, #d4edda);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.phone-feed-text h4 { font-size: 11px; font-weight: 700; color: var(--text-dark); }
+.phone-feed-text p { font-size: 10px; color: var(--text-muted); }
+
+/* ============ CADASTRO ============ */
+.section-wrapper {
+  max-width: 1200px; margin: 0 auto; padding: 60px 40px;
+}
+.section-header {
+  text-align: center; margin-bottom: 48px;
+}
+.section-label {
+  display: inline-block; background: rgba(63,174,41,0.1);
+  color: var(--primary); font-size: 13px; font-weight: 700;
+  padding: 4px 16px; border-radius: 20px; margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.section-header h2 {
+  font-size: 36px; font-weight: 900; color: var(--text-dark);
+  margin-bottom: 12px;
+}
+.section-header p {
+  font-size: 16px; color: var(--text-muted); max-width: 600px;
+  margin: 0 auto; line-height: 1.6;
+}
+
+/* Form mockup */
+.form-mockup {
+  max-width: 560px; margin: 0 auto;
+  background: var(--bg-white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); padding: 40px;
+  border: 1px solid var(--border-light);
+}
+.form-steps {
+  display: flex; justify-content: center; gap: 8px;
+  margin-bottom: 32px;
+}
+.form-step {
+  width: 40px; height: 4px; border-radius: 4px;
+  background: var(--border-light);
+}
+.form-step.active { background: var(--primary); }
+.form-step.done { background: var(--primary); opacity: 0.5; }
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block; font-size: 13px; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 6px;
+}
+.form-group input, .form-group select {
+  width: 100%; padding: 12px 16px;
+  border: 2px solid var(--border-light); border-radius: 10px;
+  font-family: 'Nunito', sans-serif; font-size: 14px;
+  color: var(--text-body); background: var(--bg-light);
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary); outline: none;
+  background: #fff;
+}
+.form-group input::placeholder { color: var(--text-muted); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.form-chip {
+  padding: 6px 14px; border-radius: 20px; font-size: 13px;
+  font-weight: 600; border: 2px solid var(--border-light);
+  color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+  background: transparent;
+}
+.form-chip.selected {
+  border-color: var(--primary); color: var(--primary);
+  background: rgba(63,174,41,0.08);
+}
+.form-checkbox {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--text-muted);
+  margin-top: 20px;
+}
+.form-checkbox input[type="checkbox"] {
+  width: 18px; height: 18px; accent-color: var(--primary);
+}
+
+/* ============ DASHBOARD / HOME ============ */
+.dashboard-layout {
+  display: grid; grid-template-columns: 240px 1fr; gap: 0;
+  min-height: calc(100vh - 60px);
+}
+.sidebar {
+  background: var(--ts-bg); padding: 24px 0;
+  border-right: 1px solid var(--ts-border);
+}
+.sidebar-menu { list-style: none; }
+.sidebar-menu li {
+  padding: 10px 24px; font-size: 14px; font-weight: 600;
+  color: var(--ts-muted); cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  transition: all 0.2s;
+}
+.sidebar-menu li:hover { color: var(--ts-text); background: rgba(255,255,255,0.03); }
+.sidebar-menu li.active {
+  color: var(--primary); background: rgba(63,174,41,0.1);
+  border-right: 3px solid var(--primary);
+}
+.sidebar-menu li .icon { font-size: 18px; width: 24px; text-align: center; }
+.sidebar-user {
+  padding: 20px 24px; border-top: 1px solid var(--ts-border);
+  margin-top: 24px; display: flex; align-items: center; gap: 10px;
+}
+.sidebar-user-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; font-size: 14px;
+}
+.sidebar-user-info { font-size: 13px; color: var(--ts-muted); }
+.sidebar-user-info strong { display: block; color: var(--ts-text); }
+.main-content {
+  padding: 32px; background: var(--bg-light);
+}
+.main-content h2 {
+  font-size: 24px; font-weight: 900; color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+/* KPI Row */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin-bottom: 32px;
+}
+.kpi-card {
+  background: var(--bg-white); border-radius: var(--radius);
+  padding: 20px; border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+.kpi-card .kpi-label {
+  font-size: 12px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.kpi-card .kpi-value {
+  font-size: 32px; font-weight: 900; color: var(--text-dark);
+}
+.kpi-card .kpi-change {
+  font-size: 12px; font-weight: 700; margin-top: 4px;
+}
+.kpi-card .kpi-change.up { color: var(--primary); }
+.kpi-card .kpi-change.down { color: var(--accent2); }
+
+/* Feed cards */
+.feed-grid {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 24px;
+}
+.feed-main { display: flex; flex-direction: column; gap: 16px; }
+.feed-card {
+  background: var(--bg-white); border-radius: var(--radius);
+  padding: 24px; border: 1px solid var(--border-light);
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: all 0.2s;
+}
+.feed-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.feed-card .feed-tag {
+  display: inline-block; background: rgba(63,174,41,0.1);
+  color: var(--primary); font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 12px; margin-bottom: 10px;
+}
+.feed-card h3 { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+.feed-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.feed-card .feed-meta {
+  display: flex; gap: 16px; margin-top: 12px;
+  font-size: 12px; color: var(--text-muted); font-weight: 600;
+}
+
+/* Sidebar panel */
+.side-panel { display: flex; flex-direction: column; gap: 16px; }
+.side-panel-card {
+  background: var(--bg-white); border-radius: var(--radius);
+  padding: 20px; border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+.side-panel-card h4 {
+  font-size: 14px; font-weight: 700; color: var(--text-dark);
+  margin-bottom: 12px;
+}
+.progress-item {
+  margin-bottom: 12px;
+}
+.progress-item .progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 12px; font-weight: 600; margin-bottom: 4px;
+}
+.progress-item .progress-label span:first-child { color: var(--text-body); }
+.progress-item .progress-label span:last-child { color: var(--primary); font-weight: 700; }
+.progress-bar {
+  height: 6px; background: var(--border-light);
+  border-radius: 6px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--primary), var(--vc-green-light));
+}
+.ranking-list { list-style: none; }
+.ranking-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border-light);
+}
+.ranking-item:last-child { border-bottom: none; }
+.ranking-pos {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900;
+}
+.ranking-pos.gold { background: #FFF3CD; color: #856404; }
+.ranking-pos.silver { background: #E8E8E8; color: #555; }
+.ranking-pos.bronze { background: #F5E0D0; color: #8B5E3C; }
+.ranking-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+}
+.ranking-name {
+  flex: 1; font-size: 12px; font-weight: 600; color: var(--text-dark);
+}
+.ranking-pts {
+  font-size: 12px; font-weight: 900; color: var(--primary);
+}
+
+/* ============ GAMIFICACAO ============ */
+.challenge-banner {
+  background: linear-gradient(135deg, var(--primary), #1a7a10);
+  border-radius: var(--radius-lg); padding: 40px;
+  color: #fff; position: relative; overflow: hidden;
+  margin-bottom: 32px;
+}
+.challenge-banner::after {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.challenge-banner h3 { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+.challenge-banner p { font-size: 15px; opacity: 0.85; max-width: 500px; margin-bottom: 20px; }
+.challenge-timer {
+  display: inline-flex; gap: 12px; background: rgba(0,0,0,0.2);
+  padding: 10px 20px; border-radius: 12px;
+}
+.challenge-timer-item { text-align: center; }
+.challenge-timer-item .num {
+  font-size: 24px; font-weight: 900; display: block;
+}
+.challenge-timer-item .unit {
+  font-size: 10px; text-transform: uppercase; opacity: 0.7;
+  letter-spacing: 1px;
+}
+.level-track {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 24px;
+}
+.level-node {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  position: relative; z-index: 2;
+}
+.level-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; border: 3px solid var(--border-light);
+  background: var(--bg-white);
+}
+.level-circle.active { border-color: var(--primary); background: rgba(63,174,41,0.1); }
+.level-circle.done { border-color: var(--primary); background: var(--primary); }
+.level-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.level-label.active { color: var(--primary); }
+.level-line {
+  flex: 1; height: 3px; background: var(--border-light);
+}
+.level-line.done { background: var(--primary); }
+
+/* ============ MAPEAMENTO ============ */
+.map-container {
+  display: grid; grid-template-columns: 1fr 360px; gap: 24px;
+}
+.map-visual {
+  background: var(--bg-white); border-radius: var(--radius);
+  border: 1px solid var(--border-light); box-shadow: var(--shadow);
+  min-height: 400px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-brazil {
+  font-size: 200px; opacity: 0.08; color: var(--primary);
+  position: absolute;
+}
+.map-pins {
+  position: absolute; inset: 0;
+}
+.map-pin {
+  position: absolute; width: 12px; height: 12px;
+  background: var(--primary); border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63,174,41,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(63,174,41,0); }
+}
+.map-pin:nth-child(1) { top: 25%; left: 55%; width: 16px; height: 16px; }
+.map-pin:nth-child(2) { top: 35%; left: 70%; }
+.map-pin:nth-child(3) { top: 55%; left: 60%; width: 14px; height: 14px; }
+.map-pin:nth-child(4) { top: 45%; left: 48%; }
+.map-pin:nth-child(5) { top: 60%; left: 52%; width: 14px; height: 14px; }
+.map-pin:nth-child(6) { top: 70%; left: 55%; }
+.map-pin:nth-child(7) { top: 30%; left: 42%; }
+.map-pin:nth-child(8) { top: 40%; left: 58%; width: 18px; height: 18px; }
+.map-overlay-text {
+  position: relative; z-index: 2; text-align: center;
+  color: var(--text-dark);
+}
+.map-overlay-text h3 { font-size: 48px; font-weight: 900; color: var(--primary); }
+.map-overlay-text p { font-size: 14px; color: var(--text-muted); font-weight: 600; }
+.map-filters {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.filter-card {
+  background: var(--bg-white); border-radius: var(--radius);
+  padding: 20px; border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+.filter-card h4 {
+  font-size: 14px; font-weight: 700; color: var(--text-dark);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.filter-results {
+  font-size: 12px; color: var(--text-muted);
+  padding: 8px 12px; background: var(--bg-light);
+  border-radius: 8px; margin-top: 12px;
+}
+.filter-results strong { color: var(--primary); }
+.nutri-list { list-style: none; }
+.nutri-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border-light);
+}
+.nutri-item:last-child { border-bottom: none; }
+.nutri-avatar-sm {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; font-weight: 900;
+}
+.nutri-info { flex: 1; }
+.nutri-info .name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.nutri-info .spec { font-size: 11px; color: var(--text-muted); }
+.nutri-ig { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+/* ============ ADMIN DASHBOARD ============ */
+.admin-charts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-bottom: 32px;
+}
+.chart-card {
+  background: var(--bg-white); border-radius: var(--radius);
+  padding: 24px; border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+.chart-card h4 {
+  font-size: 14px; font-weight: 700; color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.chart-bars {
+  display: flex; align-items: flex-end; gap: 12px;
+  height: 160px;
+}
+.chart-bar {
+  flex: 1; border-radius: 6px 6px 0 0;
+  position: relative; min-width: 24px;
+  transition: all 0.3s;
+}
+.chart-bar:hover { opacity: 0.85; }
+.chart-bar .bar-label {
+  position: absolute; bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px; font-weight: 600; color: var(--text-muted);
+  white-space: nowrap;
+}
+.chart-bar .bar-value {
+  position: absolute; top: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px; font-weight: 900; color: var(--text-dark);
+}
+.donut-chart {
+  width: 140px; height: 140px; border-radius: 50%;
+  margin: 0 auto;
+  background: conic-gradient(
+    var(--primary) 0deg 130deg,
+    var(--accent) 130deg 210deg,
+    var(--vc-yellow) 210deg 270deg,
+    var(--accent2) 270deg 310deg,
+    var(--border-light) 310deg 360deg
+  );
+  position: relative;
+}
+.donut-chart::after {
+  content: ''; position: absolute;
+  inset: 30px; border-radius: 50%;
+  background: var(--bg-white);
+}
+.donut-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 2;
+}
+.donut-center .num { font-size: 28px; font-weight: 900; color: var(--text-dark); }
+.donut-center .label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+.chart-legend {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center; margin-top: 16px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--text-muted); font-weight: 600;
+}
+.legend-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+
+/* ============ CONTEÚDO ============ */
+.content-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.content-card {
+  background: var(--bg-white); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border-light);
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: all 0.2s;
+}
+.content-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.content-thumb {
+  height: 160px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+}
+.content-thumb.green { background: linear-gradient(135deg, #e8f5e3, #c8e6c9); }
+.content-thumb.blue { background: linear-gradient(135deg, #e0f7fa, #b2ebf2); }
+.content-thumb.yellow { background: linear-gradient(135deg, #fff9c4, #fff176); }
+.content-body {
+  padding: 16px;
+}
+.content-body .tag {
+  display: inline-block; padding: 2px 8px; border-radius: 8px;
+  font-size: 10px; font-weight: 700; margin-bottom: 8px;
+}
+.content-body .tag.green { background: rgba(63,174,41,0.1); color: var(--primary); }
+.content-body .tag.blue { background: rgba(0,173,215,0.1); color: var(--accent); }
+.content-body .tag.yellow { background: rgba(255,218,0,0.15); color: #9e7c00; }
+.content-body h3 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+.content-body p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.content-footer {
+  padding: 12px 16px; border-top: 1px solid var(--border-light);
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text-muted); font-weight: 600;
+}
+
+/* ============ ROADMAP ============ */
+.roadmap-section {
+  background: var(--ts-bg); padding: 60px 0;
+}
+.roadmap-section .section-header h2 { color: var(--ts-text); }
+.roadmap-section .section-header p { color: var(--ts-muted); }
+.roadmap-timeline {
+  max-width: 900px; margin: 0 auto; padding: 0 40px;
+  position: relative;
+}
+.roadmap-timeline::before {
+  content: ''; position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 3px; background: var(--ts-border);
+  transform: translateX(-50%);
+}
+.roadmap-phase {
+  display: flex; align-items: flex-start;
+  margin-bottom: 48px; position: relative;
+}
+.roadmap-phase:nth-child(even) { flex-direction: row-reverse; }
+.roadmap-dot {
+  position: absolute; left: 50%; top: 8px;
+  transform: translateX(-50%);
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 3px solid var(--primary);
+  background: var(--ts-bg); z-index: 2;
+}
+.roadmap-phase.phase-1 .roadmap-dot { background: var(--primary); }
+.roadmap-card {
+  width: 42%; background: var(--ts-surface);
+  border: 1px solid var(--ts-border); border-radius: var(--radius);
+  padding: 24px;
+}
+.roadmap-card .phase-label {
+  display: inline-block; font-size: 11px; font-weight: 900;
+  padding: 3px 10px; border-radius: 8px; margin-bottom: 10px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.roadmap-card .phase-label.p1 { background: rgba(63,174,41,0.2); color: var(--primary); }
+.roadmap-card .phase-label.p2 { background: rgba(0,173,215,0.2); color: var(--accent); }
+.roadmap-card .phase-label.p3 { background: rgba(255,218,0,0.2); color: var(--vc-yellow); }
+.roadmap-card h4 { font-size: 16px; font-weight: 700; color: var(--ts-text); margin-bottom: 8px; }
+.roadmap-card ul {
+  list-style: none; padding: 0;
+}
+.roadmap-card ul li {
+  font-size: 13px; color: var(--ts-muted);
+  padding: 4px 0; display: flex; align-items: center; gap: 8px;
+}
+.roadmap-card ul li::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.roadmap-card .p1 ~ * li::before, .roadmap-phase.phase-1 ul li::before { background: var(--primary); }
+.roadmap-phase.phase-2 ul li::before { background: var(--accent); }
+.roadmap-phase.phase-3 ul li::before { background: var(--vc-yellow); }
+
+/* ============ FOOTER ============ */
+.mockup-footer {
+  background: var(--ts-bg); padding: 40px;
+  text-align: center; border-top: 1px solid var(--ts-border);
+}
+.mockup-footer .footer-logos {
+  display: flex; align-items: center; justify-content: center;
+  gap: 32px; margin-bottom: 20px;
+}
+.footer-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 16px;
+}
+.footer-logo.trendson { color: var(--ts-coral); }
+.footer-logo.verde { color: var(--primary); }
+.footer-divider { color: var(--ts-border); font-size: 20px; }
+.mockup-footer p { font-size: 13px; color: var(--ts-muted); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-phone { display: none; }
+  .hero-stats { justify-content: center; }
+  .dashboard-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .feed-grid { grid-template-columns: 1fr; }
+  .map-container { grid-template-columns: 1fr; }
+  .admin-charts { grid-template-columns: 1fr; }
+  .content-grid { grid-template-columns: 1fr 1fr; }
+  .mockup-nav .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .hero-text h1 { font-size: 32px; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .content-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .section-wrapper { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="mockup-nav">
+  <div class="brand">
+    <div class="brand-logo">EN</div>
+    <div class="brand-name"><span>Espaco</span> Nutri</div>
+  </div>
+  <div class="nav-links">
+    <button class="active" onclick="showScreen('landing', this)">Landing Page</button>
+    <button onclick="showScreen('cadastro', this)">Cadastro</button>
+    <button onclick="showScreen('home', this)">Home / Feed</button>
+    <button onclick="showScreen('gamificacao', this)">Gamificação</button>
+    <button onclick="showScreen('mapa', this)">Mapeamento</button>
+    <button onclick="showScreen('conteudo', this)">Conteúdo</button>
+    <button onclick="showScreen('admin', this)">Painel Admin</button>
+    <button onclick="showScreen('roadmap', this)">Roadmap</button>
+  </div>
+  <span class="mockup-badge">MOCKUP</span>
+</nav>
+
+<!-- ==================== 1. LANDING PAGE ==================== -->
+<section id="screen-landing" class="screen active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>A comunidade que conecta <span class="highlight">nutricionistas</span> e <span class="highlight">Verde Campo</span></h1>
+        <p>Plataforma exclusiva para nutricionistas parceiras. Acesse conteúdos, participe de desafios, ganhe prêmios e faça parte da maior rede de nutrição do Brasil.</p>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="number">26k+</div>
+            <div class="label">Nutricionistas</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="number">27</div>
+            <div class="label">Estados</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="number">100+</div>
+            <div class="label">Conteúdos</div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="showScreen('cadastro', this)">Criar minha conta</button>
+        <button class="btn-secondary" onclick="showScreen('home', this)">Conhecer a plataforma</button>
+      </div>
+      <div class="hero-phone">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div class="phone-avatar">DR</div>
+              <div class="phone-greeting">Bem-vinda de volta<strong>Dra. Renata</strong></div>
+            </div>
+            <div class="phone-banner">
+              <h3>Desafio Verão Saudavel</h3>
+              <p>Poste uma receita com iogurte Verde Campo e concorra a kits exclusivos!</p>
+              <div class="phone-progress-bar"><div class="phone-progress-fill"></div></div>
+            </div>
+            <div class="phone-section-title">Acesso rapido</div>
+            <div class="phone-cards">
+              <div class="phone-card">
+                <div class="phone-card-icon">&#127891;</div>
+                <div class="phone-card-label">Trilhas</div>
+              </div>
+              <div class="phone-card">
+                <div class="phone-card-icon">&#127942;</div>
+                <div class="phone-card-label">Ranking</div>
+              </div>
+              <div class="phone-card">
+                <div class="phone-card-icon">&#128205;</div>
+                <div class="phone-card-label">Mapa</div>
+              </div>
+            </div>
+            <div class="phone-section-title">Novos conteúdos</div>
+            <div class="phone-feed-item">
+              <div class="phone-feed-thumb">&#129382;</div>
+              <div class="phone-feed-text">
+                <h4>Proteína e Performance</h4>
+                <p>Como os laticínios potencializam...</p>
+              </div>
+            </div>
+            <div class="phone-feed-item">
+              <div class="phone-feed-thumb">&#127813;</div>
+              <div class="phone-feed-text">
+                <h4>Receitas de Verão</h4>
+                <p>5 receitas refrescantes com iogurte...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. CADASTRO ==================== -->
+<section id="screen-cadastro" class="screen">
+  <div class="section-wrapper">
+    <div class="section-header">
+      <span class="section-label">Cadastro</span>
+      <h2>Crie sua conta no Espaço Nutri</h2>
+      <p>Preencha seus dados para acessar conteúdos exclusivos, desafios e conectar-se com nutricionistas de todo o Brasil.</p>
+    </div>
+    <div class="form-mockup">
+      <div class="form-steps">
+        <div class="form-step done"></div>
+        <div class="form-step active"></div>
+        <div class="form-step"></div>
+      </div>
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Dra. Maria Silva">
+      </div>
+      <div class="form-group">
+        <label>Email profissional</label>
+        <input type="email" placeholder="dra.maria@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CRN</label>
+          <input type="text" placeholder="CRN-3 12345">
+        </div>
+        <div class="form-group">
+          <label>Instagram</label>
+          <input type="text" placeholder="@dra.maria.nutri">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Especialidade</label>
+        <div class="form-chips">
+          <span class="form-chip selected">Clínica</span>
+          <span class="form-chip">Esportiva</span>
+          <span class="form-chip">Materno-infantil</span>
+          <span class="form-chip">Funcional</span>
+          <span class="form-chip selected">Estética</span>
+          <span class="form-chip">Comportamental</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Estado</label>
+          <select>
+            <option>Minas Gerais</option>
+            <option>São Paulo</option>
+            <option>Rio de Janeiro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" placeholder="Belo Horizonte">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tempo de atuação</label>
+        <select>
+          <option>Menos de 2 anos</option>
+          <option>2 a 5 anos</option>
+          <option>5 a 10 anos</option>
+          <option>Mais de 10 anos</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Áreas de interesse</label>
+        <div class="form-chips">
+          <span class="form-chip selected">Receitas</span>
+          <span class="form-chip">Suplementação</span>
+          <span class="form-chip selected">Nutrição infantil</span>
+          <span class="form-chip">Lançamentos</span>
+          <span class="form-chip">Eventos</span>
+        </div>
+      </div>
+      <div class="form-checkbox">
+        <input type="checkbox" checked>
+        <span>Autorizo o tratamento dos meus dados conforme a <strong style="color:var(--primary)">Política de Privacidade</strong></span>
+      </div>
+      <div style="margin-top:24px; text-align:center;">
+        <button class="btn-primary" onclick="showScreen('home', this)">Criar minha conta</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. HOME / FEED ==================== -->
+<section id="screen-home" class="screen">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li class="active"><span class="icon">&#127968;</span> Inicio</li>
+        <li><span class="icon">&#128214;</span> Conteúdos</li>
+        <li><span class="icon">&#127942;</span> Desafios</li>
+        <li><span class="icon">&#128205;</span> Mapeamento</li>
+        <li><span class="icon">&#127891;</span> Trilhas</li>
+        <li><span class="icon">&#128172;</span> Forum</li>
+        <li><span class="icon">&#128100;</span> Meu Perfil</li>
+      </ul>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">DR</div>
+        <div class="sidebar-user-info">
+          <strong>Dra. Renata</strong>
+          Nivel: Broto &#127793;
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <h2>Bem-vinda, Dra. Renata! &#128075;</h2>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Meus Pontos</div>
+          <div class="kpi-value">1.240</div>
+          <div class="kpi-change up">+180 esta semana</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Posição no Ranking</div>
+          <div class="kpi-value">#47</div>
+          <div class="kpi-change up">Subiu 12 posições</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Conteúdos lidos</div>
+          <div class="kpi-value">23</div>
+          <div class="kpi-change up">3 novos disponíveis</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Trilhas concluidas</div>
+          <div class="kpi-value">2/5</div>
+          <div class="kpi-change up">40% completo</div>
+        </div>
+      </div>
+      <div class="feed-grid">
+        <div class="feed-main">
+          <div class="feed-card" style="border-left: 4px solid var(--primary);">
+            <div class="feed-tag">DESAFIO ATIVO</div>
+            <h3>Desafio Verão Saudavel &#9728;&#65039;</h3>
+            <p>Poste 3 receitas com produtos Verde Campo usando #VerãoVerdeCampo no Instagram. Concorra a kits exclusivos de lançamento!</p>
+            <div class="feed-meta">
+              <span>&#128197; Termina em 15 dias</span>
+              <span>&#128101; 342 participantes</span>
+              <span>&#127942; Top 20 ganham kit</span>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div class="feed-tag">NOVO CONTEÚDO</div>
+            <h3>Proteína e Performance: o papel dos laticínios na recuperação muscular</h3>
+            <p>Estudo completo sobre como os laticínios Verde Campo podem ser aliados na nutrição esportiva. Com dados científicos e receitas práticas.</p>
+            <div class="feed-meta">
+              <span>&#128214; 8 min de leitura</span>
+              <span>&#10084;&#65039; 128 curtidas</span>
+              <span>+50 pts ao ler</span>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div class="feed-tag" style="background:rgba(0,173,215,0.1);color:var(--accent);">EVENTO</div>
+            <h3>Workshop ao Vivo: Nutrição Funcional na Prática</h3>
+            <p>Evento exclusivo para nutricionistas do Espaço Nutri. Participe online e ganhe certificado + pontos de gamificação.</p>
+            <div class="feed-meta">
+              <span>&#128197; 15/01/2027</span>
+              <span>&#128187; Online (Zoom)</span>
+              <span>+200 pts</span>
+            </div>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="side-panel-card">
+            <h4>&#127793; Meu Progresso</h4>
+            <div class="progress-item">
+              <div class="progress-label"><span>Nivel: Broto</span><span>1.240/2.000 pts</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:62%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Desafio Verão</span><span>2/3 receitas</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:66%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Trilha Laticínios</span><span>4/6 módulos</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+            </div>
+          </div>
+          <div class="side-panel-card">
+            <h4>&#127942; Top Ranking</h4>
+            <ul class="ranking-list">
+              <li class="ranking-item">
+                <span class="ranking-pos gold">1</span>
+                <div class="ranking-avatar"></div>
+                <span class="ranking-name">Dra. Julia Mendes</span>
+                <span class="ranking-pts">3.450</span>
+              </li>
+              <li class="ranking-item">
+                <span class="ranking-pos silver">2</span>
+                <div class="ranking-avatar"></div>
+                <span class="ranking-name">Dra. Ana Paula Costa</span>
+                <span class="ranking-pts">3.120</span>
+              </li>
+              <li class="ranking-item">
+                <span class="ranking-pos bronze">3</span>
+                <div class="ranking-avatar"></div>
+                <span class="ranking-name">Dra. Fernanda Lima</span>
+                <span class="ranking-pts">2.890</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== 4. GAMIFICACAO ==================== -->
+<section id="screen-gamificacao" class="screen">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><span class="icon">&#127968;</span> Inicio</li>
+        <li><span class="icon">&#128214;</span> Conteúdos</li>
+        <li class="active"><span class="icon">&#127942;</span> Desafios</li>
+        <li><span class="icon">&#128205;</span> Mapeamento</li>
+        <li><span class="icon">&#127891;</span> Trilhas</li>
+        <li><span class="icon">&#128172;</span> Forum</li>
+        <li><span class="icon">&#128100;</span> Meu Perfil</li>
+      </ul>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">DR</div>
+        <div class="sidebar-user-info">
+          <strong>Dra. Renata</strong>
+          Nivel: Broto &#127793;
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <h2>Desafios e Gamificação &#127942;</h2>
+      <div class="challenge-banner">
+        <h3>Desafio Verão Saudavel &#9728;&#65039;</h3>
+        <p>Poste 3 receitas criativas com produtos Verde Campo no Instagram usando #VerãoVerdeCampo. As 20 melhores ganham kits de lançamento exclusivos!</p>
+        <div class="challenge-timer">
+          <div class="challenge-timer-item"><span class="num">15</span><span class="unit">dias</span></div>
+          <div class="challenge-timer-item"><span class="num">08</span><span class="unit">horas</span></div>
+          <div class="challenge-timer-item"><span class="num">42</span><span class="unit">min</span></div>
+        </div>
+      </div>
+
+      <h2 style="font-size:18px; margin-bottom:16px;">Sua Jornada &#127793;</h2>
+      <div class="level-track" style="margin-bottom:40px;">
+        <div class="level-node">
+          <div class="level-circle done">&#127793;</div>
+          <span class="level-label">Semente</span>
+        </div>
+        <div class="level-line done"></div>
+        <div class="level-node">
+          <div class="level-circle active">&#127807;</div>
+          <span class="level-label active">Broto</span>
+        </div>
+        <div class="level-line"></div>
+        <div class="level-node">
+          <div class="level-circle">&#127804;</div>
+          <span class="level-label">Flor</span>
+        </div>
+        <div class="level-line"></div>
+        <div class="level-node">
+          <div class="level-circle">&#127815;</div>
+          <span class="level-label">Fruto</span>
+        </div>
+        <div class="level-line"></div>
+        <div class="level-node">
+          <div class="level-circle">&#127795;</div>
+          <span class="level-label">Arvore</span>
+        </div>
+      </div>
+
+      <div class="feed-grid">
+        <div class="feed-main">
+          <div class="side-panel-card">
+            <h4>Como ganhar pontos</h4>
+            <table style="width:100%; font-size:13px;">
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:10px 0; font-weight:600;">Completar perfil</td>
+                <td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:900;">+100 pts</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:10px 0; font-weight:600;">Ler conteudo semanal</td>
+                <td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:900;">+50 pts</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:10px 0; font-weight:600;">Postar no Instagram com hashtag</td>
+                <td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:900;">+200 pts</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:10px 0; font-weight:600;">Completar trilha de conhecimento</td>
+                <td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:900;">+300 pts</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border-light);">
+                <td style="padding:10px 0; font-weight:600;">Participar de evento</td>
+                <td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:900;">+200 pts</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0; font-weight:600;">Indicar uma colega</td>
+                <td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:900;">+150 pts</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="side-panel-card">
+            <h4>&#127942; Ranking do Desafio</h4>
+            <ul class="ranking-list">
+              <li class="ranking-item"><span class="ranking-pos gold">1</span><div class="ranking-avatar"></div><span class="ranking-name">Dra. Julia Mendes</span><span class="ranking-pts">3/3</span></li>
+              <li class="ranking-item"><span class="ranking-pos silver">2</span><div class="ranking-avatar"></div><span class="ranking-name">Dra. Camila Rocha</span><span class="ranking-pts">3/3</span></li>
+              <li class="ranking-item"><span class="ranking-pos bronze">3</span><div class="ranking-avatar"></div><span class="ranking-name">Dra. Renata (você)</span><span class="ranking-pts">2/3</span></li>
+            </ul>
+          </div>
+          <div class="side-panel-card">
+            <h4>&#127873; Prêmios do desafio</h4>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">
+              <strong style="color:var(--text-dark);">Top 1-5:</strong> Kit lançamento completo + convite evento exclusivo<br>
+              <strong style="color:var(--text-dark);">Top 6-10:</strong> Kit lançamento + badge Ouro<br>
+              <strong style="color:var(--text-dark);">Top 11-20:</strong> Kit degustação + badge Prata
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== 5. MAPEAMENTO ==================== -->
+<section id="screen-mapa" class="screen">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><span class="icon">&#127968;</span> Inicio</li>
+        <li><span class="icon">&#128214;</span> Conteúdos</li>
+        <li><span class="icon">&#127942;</span> Desafios</li>
+        <li class="active"><span class="icon">&#128205;</span> Mapeamento</li>
+        <li><span class="icon">&#127891;</span> Trilhas</li>
+        <li><span class="icon">&#128172;</span> Forum</li>
+        <li><span class="icon">&#128100;</span> Meu Perfil</li>
+      </ul>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">RO</div>
+        <div class="sidebar-user-info">
+          <strong>Dra. Renata Oliveira</strong>
+          Nutricionista Clínica
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <h2>Mapeamento Regional &#128205;</h2>
+      <div class="map-container">
+        <div class="map-visual">
+          <div class="map-pins">
+            <div class="map-pin" title="São Paulo"></div>
+            <div class="map-pin" title="Salvador"></div>
+            <div class="map-pin" title="Belo Horizonte"></div>
+            <div class="map-pin" title="Brasilia"></div>
+            <div class="map-pin" title="Curitiba"></div>
+            <div class="map-pin" title="Porto Alegre"></div>
+            <div class="map-pin" title="Recife"></div>
+            <div class="map-pin" title="Rio de Janeiro"></div>
+          </div>
+          <div class="map-overlay-text">
+            <h3>26.847</h3>
+            <p>nutricionistas mapeadas em 27 estados</p>
+          </div>
+        </div>
+        <div class="map-filters">
+          <div class="filter-card">
+            <h4>&#128269; Filtrar Nutricionistas</h4>
+            <div class="form-group"><label>Estado</label><select><option>Bahia</option><option>São Paulo</option><option>Minas Gerais</option></select></div>
+            <div class="form-group"><label>Cidade</label><input type="text" placeholder="Salvador"></div>
+            <div class="form-group"><label>Especialidade</label><select><option>Todas</option><option>Clínica</option><option>Esportiva</option></select></div>
+            <div class="filter-results">
+              <strong>47 nutricionistas</strong> encontradas em Salvador, BA
+            </div>
+          </div>
+          <div class="filter-card">
+            <h4>&#128101; Resultados</h4>
+            <ul class="nutri-list">
+              <li class="nutri-item">
+                <div class="nutri-avatar-sm">JM</div>
+                <div class="nutri-info"><div class="name">Dra. Julia Mendes</div><div class="spec">Clínica | Salvador, BA</div></div>
+                <div class="nutri-ig">@dra.julia.nutri</div>
+              </li>
+              <li class="nutri-item">
+                <div class="nutri-avatar-sm">AS</div>
+                <div class="nutri-info"><div class="name">Dra. Amanda Santos</div><div class="spec">Esportiva | Salvador, BA</div></div>
+                <div class="nutri-ig">@amanda.nutri</div>
+              </li>
+              <li class="nutri-item">
+                <div class="nutri-avatar-sm">PR</div>
+                <div class="nutri-info"><div class="name">Dra. Patrícia Reis</div><div class="spec">Funcional | Lauro de Freitas, BA</div></div>
+                <div class="nutri-ig">@patty.nutri</div>
+              </li>
+              <li class="nutri-item">
+                <div class="nutri-avatar-sm">LC</div>
+                <div class="nutri-info"><div class="name">Dra. Larissa Costa</div><div class="spec">Materno-infantil | Salvador, BA</div></div>
+                <div class="nutri-ig">@larissa.nutrição</div>
+              </li>
+            </ul>
+            <div style="text-align:center; margin-top:12px;">
+              <button class="btn-primary" style="font-size:13px; padding:8px 20px;">Exportar lista (CSV)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== 6. CONTEÚDO ==================== -->
+<section id="screen-conteudo" class="screen">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><span class="icon">&#127968;</span> Inicio</li>
+        <li class="active"><span class="icon">&#128214;</span> Conteúdos</li>
+        <li><span class="icon">&#127942;</span> Desafios</li>
+        <li><span class="icon">&#128205;</span> Mapeamento</li>
+        <li><span class="icon">&#127891;</span> Trilhas</li>
+        <li><span class="icon">&#128172;</span> Forum</li>
+        <li><span class="icon">&#128100;</span> Meu Perfil</li>
+      </ul>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">DR</div>
+        <div class="sidebar-user-info">
+          <strong>Dra. Renata</strong>
+          Nivel: Broto &#127793;
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <h2>Conteúdos Exclusivos &#128214;</h2>
+      <div class="form-chips" style="margin-bottom:24px;">
+        <span class="form-chip selected">Todos</span>
+        <span class="form-chip">Receitas</span>
+        <span class="form-chip">Ciencia</span>
+        <span class="form-chip">Cases</span>
+        <span class="form-chip">Produtos</span>
+        <span class="form-chip">Dicas Profissionais</span>
+      </div>
+      <div class="content-grid">
+        <div class="content-card">
+          <div class="content-thumb green">&#129382;</div>
+          <div class="content-body">
+            <span class="tag green">CIENCIA</span>
+            <h3>Proteína e Performance: o papel dos laticínios</h3>
+            <p>Estudo completo sobre recuperação muscular e laticínios na nutrição esportiva.</p>
+          </div>
+          <div class="content-footer">
+            <span>8 min leitura</span>
+            <span>+50 pts</span>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb yellow">&#127859;</div>
+          <div class="content-body">
+            <span class="tag yellow">RECEITAS</span>
+            <h3>5 Receitas Refrescantes com Iogurte Natural</h3>
+            <p>Smoothies, bowls e sobremesas leves para o verao com iogurte Verde Campo.</p>
+          </div>
+          <div class="content-footer">
+            <span>5 min leitura</span>
+            <span>+50 pts</span>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb blue">&#128218;</div>
+          <div class="content-body">
+            <span class="tag blue">CASE DE SUCESSO</span>
+            <h3>Como a Dra. Julia aumentou 40% seu engajamento</h3>
+            <p>História de como uma nutricionista parceira alavancou resultados com o Espaço Nutri.</p>
+          </div>
+          <div class="content-footer">
+            <span>6 min leitura</span>
+            <span>+50 pts</span>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb green">&#127805;</div>
+          <div class="content-body">
+            <span class="tag green">PRODUTO</span>
+            <h3>Lancamento: Iogurte Proteico Zero Lactose</h3>
+            <p>Conheca o novo produto da linha performance, ideal para pacientes intolerantes.</p>
+          </div>
+          <div class="content-footer">
+            <span>4 min leitura</span>
+            <span>+50 pts</span>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb yellow">&#127891;</div>
+          <div class="content-body">
+            <span class="tag yellow">TRILHA</span>
+            <h3>Nutrição e Laticínios: o guia completo</h3>
+            <p>Trilha com 6 módulos sobre a ciencia dos laticínios na pratica clinica.</p>
+          </div>
+          <div class="content-footer">
+            <span>6 módulos</span>
+            <span>+300 pts</span>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="content-thumb blue">&#128161;</div>
+          <div class="content-body">
+            <span class="tag blue">DICA PROFISSIONAL</span>
+            <h3>Como construir autoridade no Instagram</h3>
+            <p>Estrategias práticas para nutricionistas que querem crescer nas redes sociais.</p>
+          </div>
+          <div class="content-footer">
+            <span>7 min leitura</span>
+            <span>+50 pts</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== 7. ADMIN DASHBOARD ==================== -->
+<section id="screen-admin" class="screen">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li class="active"><span class="icon">&#128202;</span> Dashboard</li>
+        <li><span class="icon">&#128101;</span> Nutricionistas</li>
+        <li><span class="icon">&#128214;</span> Conteúdos</li>
+        <li><span class="icon">&#127942;</span> Desafios</li>
+        <li><span class="icon">&#128205;</span> Mapeamento</li>
+        <li><span class="icon">&#127891;</span> Trilhas</li>
+        <li><span class="icon">&#128230;</span> Seeding</li>
+        <li><span class="icon">&#128197;</span> Eventos</li>
+        <li><span class="icon">&#9881;&#65039;</span> Configuracoes</li>
+      </ul>
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">VC</div>
+        <div class="sidebar-user-info">
+          <strong>Marcel Henriques</strong>
+          Admin Verde Campo
+        </div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <h2>Dashboard Administrativo &#128202;</h2>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Cadastradas</div>
+          <div class="kpi-value">12.847</div>
+          <div class="kpi-change up">+1.230 este mes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ativas no Mes</div>
+          <div class="kpi-value">4.521</div>
+          <div class="kpi-change up">35% de taxa de ativação</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Desafio Ativo</div>
+          <div class="kpi-value">342</div>
+          <div class="kpi-change up">participantes inscritas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Conteúdos Publicados</div>
+          <div class="kpi-value">48</div>
+          <div class="kpi-change up">12.4k visualizacoes totais</div>
+        </div>
+      </div>
+      <div class="admin-charts">
+        <div class="chart-card">
+          <h4>Cadastros por Mes</h4>
+          <div class="chart-bars" style="padding-bottom:24px;">
+            <div class="chart-bar" style="height:40%; background:var(--primary); opacity:0.4;"><span class="bar-value">820</span><span class="bar-label">Jul</span></div>
+            <div class="chart-bar" style="height:50%; background:var(--primary); opacity:0.5;"><span class="bar-value">1.050</span><span class="bar-label">Ago</span></div>
+            <div class="chart-bar" style="height:45%; background:var(--primary); opacity:0.5;"><span class="bar-value">940</span><span class="bar-label">Set</span></div>
+            <div class="chart-bar" style="height:60%; background:var(--primary); opacity:0.6;"><span class="bar-value">1.280</span><span class="bar-label">Out</span></div>
+            <div class="chart-bar" style="height:75%; background:var(--primary); opacity:0.7;"><span class="bar-value">1.520</span><span class="bar-label">Nov</span></div>
+            <div class="chart-bar" style="height:90%; background:var(--primary);"><span class="bar-value">1.890</span><span class="bar-label">Dez</span></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h4>Distribuição por Especialidade</h4>
+          <div class="donut-chart">
+            <div class="donut-center">
+              <span class="num">12.8k</span>
+              <span class="label">total</span>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--primary)"></span> Clínica (36%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span> Esportiva (22%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--vc-yellow)"></span> Funcional (17%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--accent2)"></span> Materno-infantil (11%)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--border-light)"></span> Outros (14%)</div>
+          </div>
+        </div>
+      </div>
+      <div class="admin-charts">
+        <div class="chart-card">
+          <h4>Top Regioes</h4>
+          <table style="width:100%; font-size:13px;">
+            <thead><tr style="border-bottom:2px solid var(--border-light);"><th style="text-align:left; padding:8px 0; color:var(--text-muted); font-size:11px; text-transform:uppercase;">Estado</th><th style="text-align:right; padding:8px 0; color:var(--text-muted); font-size:11px;">Cadastradas</th><th style="text-align:right; padding:8px 0; color:var(--text-muted); font-size:11px;">Ativas</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:10px 0; font-weight:600;">São Paulo</td><td style="padding:10px 0; text-align:right;">3.240</td><td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:700;">1.280</td></tr>
+              <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:10px 0; font-weight:600;">Minas Gerais</td><td style="padding:10px 0; text-align:right;">2.180</td><td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:700;">890</td></tr>
+              <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:10px 0; font-weight:600;">Rio de Janeiro</td><td style="padding:10px 0; text-align:right;">1.890</td><td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:700;">720</td></tr>
+              <tr style="border-bottom:1px solid var(--border-light);"><td style="padding:10px 0; font-weight:600;">Bahia</td><td style="padding:10px 0; text-align:right;">1.120</td><td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:700;">430</td></tr>
+              <tr><td style="padding:10px 0; font-weight:600;">Parana</td><td style="padding:10px 0; text-align:right;">980</td><td style="padding:10px 0; text-align:right; color:var(--primary); font-weight:700;">390</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chart-card">
+          <h4>Metricas de Engajamento</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div style="text-align:center; padding:16px; background:var(--bg-light); border-radius:10px;">
+              <div style="font-size:28px; font-weight:900; color:var(--primary);">78%</div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Taxa de retorno semanal</div>
+            </div>
+            <div style="text-align:center; padding:16px; background:var(--bg-light); border-radius:10px;">
+              <div style="font-size:28px; font-weight:900; color:var(--accent);">4.2min</div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Tempo medio por sessao</div>
+            </div>
+            <div style="text-align:center; padding:16px; background:var(--bg-light); border-radius:10px;">
+              <div style="font-size:28px; font-weight:900; color:var(--vc-yellow);">342</div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Posts com hashtag VC</div>
+            </div>
+            <div style="text-align:center; padding:16px; background:var(--bg-light); border-radius:10px;">
+              <div style="font-size:28px; font-weight:900; color:var(--accent2);">92%</div>
+              <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Satisfação (NPS)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== 8. ROADMAP ==================== -->
+<section id="screen-roadmap" class="screen">
+  <div class="roadmap-section">
+    <div class="section-wrapper">
+      <div class="section-header">
+        <span class="section-label" style="background:rgba(231,96,102,0.15); color:var(--ts-coral);">ROADMAP</span>
+        <h2>Evolução da Plataforma</h2>
+        <p>Investimento progressivo com entregas rapidas e valor incremental a cada fase.</p>
+      </div>
+      <div class="roadmap-timeline">
+        <div class="roadmap-phase phase-1">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-card">
+            <span class="phase-label p1">FASE 1 — MVP</span>
+            <h4>Fundação (15-20 dias)</h4>
+            <ul>
+              <li>Area autenticada (login + cadastro enriquecido)</li>
+              <li>Landing page de alta conversao</li>
+              <li>Home/Feed com conteudo semanal exclusivo</li>
+              <li>Mapeamento regional (busca por cidade/estado)</li>
+              <li>Painel admin basico (dashboard + gestao)</li>
+              <li>Integração RD Station (cadastro automático)</li>
+              <li>LGPD (termos + politica de privacidade)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-phase phase-2">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-card">
+            <span class="phase-label p2">FASE 2 — ENGAJAMENTO</span>
+            <h4>Gamificação + Instagram (~30 dias)</h4>
+            <ul>
+              <li>Gamificação completa (pontos, níveis, ranking)</li>
+              <li>Desafios configuráveis com premiação</li>
+              <li>Vinculação voluntária de Instagram</li>
+              <li>Mapa visual interativo do Brasil</li>
+              <li>Conteúdo avançado (agendamento, categorias)</li>
+              <li>Admin avançado (métricas, exportação CSV)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-phase phase-3">
+          <div class="roadmap-dot"></div>
+          <div class="roadmap-card">
+            <span class="phase-label p3">FASE 3 — ESCALA</span>
+            <h4>Comunidade Completa (~30+ dias)</h4>
+            <ul>
+              <li>Trilhas de conhecimento com certificação</li>
+              <li>Product Seeding (campanhas + ROI)</li>
+              <li>Fórum / comunidade temática</li>
+              <li>Modulo de eventos com check-in</li>
+              <li>Notificacoes push (PWA)</li>
+              <li>Analise de sentimento IA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="mockup-footer">
+  <div class="footer-logos">
+    <div class="footer-logo trendson">
+      <div style="width:28px; height:28px; border-radius:6px; background:var(--ts-coral); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:14px;">T</div>
+      TrendsOn
+    </div>
+    <span class="footer-divider">x</span>
+    <div class="footer-logo verde">
+      <div style="width:28px; height:28px; border-radius:6px; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:14px;">VC</div>
+      Verde Campo
+    </div>
+  </div>
+  <p>Mockup interativo — Plataforma Espaço Nutri | Novembro 2026</p>
+  <p style="margin-top:8px; font-size:11px; color:#555;">Este mockup apresenta a visao conceitual da plataforma. Funcionalidades e design podem variar na versao final.</p>
+</footer>
+
+<script>
+function showScreen(id, el) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Chip toggle
+document.querySelectorAll('.form-chip').forEach(chip => {
+  chip.addEventListener('click', () => chip.classList.toggle('selected'));
+});
+</script>
+
+</body>
+</html>
