@@ -538,6 +538,7 @@ html, body {
   width: 500px; height: 500px;
   background: radial-gradient(circle, rgba(0,137,123,0.07) 0%, transparent 70%);
   border-radius: 50%;
+  pointer-events: none;
 }
 .landing-hero::after {
   content: '';
@@ -546,6 +547,7 @@ html, body {
   width: 350px; height: 350px;
   background: radial-gradient(circle, rgba(0,97,92,0.05) 0%, transparent 70%);
   border-radius: 50%;
+  pointer-events: none;
 }
 .hero-inner {
   max-width: 1100px;
@@ -775,6 +777,7 @@ html, body {
   width: 400px; height: 400px;
   background: rgba(255,255,255,0.03);
   border-radius: 50%;
+  pointer-events: none;
 }
 .cta-title { font-size: 38px; font-weight: 900; color: white; margin-bottom: 14px; position: relative; }
 .cta-subtitle { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 36px; position: relative; }
@@ -1713,7 +1716,7 @@ html, body {
     <section class="landing-cta-section">
       <h2 class="cta-title">Pronta para elevar sua carreira?</h2>
       <p class="cta-subtitle">Junte-se a mais de 26.000 nutricionistas que já fazem parte do Espaço Nutri</p>
-      <button onclick="goTo('cadastro')" style="background:white;color:var(--verde);padding:16px 36px;border-radius:var(--radius-md);border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:all 0.2s;position:relative;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <button onclick="goTo('cadastro')" style="background:white;color:var(--verde);padding:16px 36px;border-radius:var(--radius-md);border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:all 0.2s;position:relative;z-index:2;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         🌱 Criar minha conta agora — é gratuito
       </button>
       <p style="margin-top:16px;font-size:13px;color:rgba(255,255,255,0.6);position:relative">Sem taxa de adesão · Sem mensalidade · 100% exclusivo para nutricionistas</p>
