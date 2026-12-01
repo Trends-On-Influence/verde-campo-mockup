@@ -1520,6 +1520,75 @@ html, body {
   max-width: 420px; text-align: center; backdrop-filter: blur(8px);
 }
 .mock-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Mobile Bottom Nav */
+.mobile-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 60px; background: white; border-top: 1px solid var(--gray-100);
+  display: none; justify-content: space-around; align-items: center;
+  z-index: 500; padding: 0 8px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+}
+.mobile-nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; cursor: pointer; padding: 6px 12px;
+  font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700;
+  color: var(--gray-400); transition: color 0.2s;
+}
+.mobile-nav-btn.active { color: var(--verde); }
+
+/* ============================================================
+   RESPONSIVE — Mobile & Tablet
+   ============================================================ */
+@media (max-width: 1024px) {
+  .sidebar { width: 200px; }
+  :root { --sidebar-width: 200px; }
+  .landing-hero { padding: 48px 32px 40px; }
+  .hero-inner { flex-direction: column; gap: 32px; }
+  .hero-content h1 { font-size: 32px; }
+  .hero-visual { width: 100%; max-width: 320px; margin: 0 auto; }
+  .landing-stats { flex-wrap: wrap; }
+  .landing-benefits { grid-template-columns: repeat(2, 1fr); }
+  .landing-phases-timeline { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { display: none !important; }
+  .app-shell { flex-direction: column; }
+  .main-area { width: 100% !important; }
+  .landing-nav { padding: 0 16px; height: 56px; }
+  .landing-nav-logos { gap: 10px; }
+  .landing-nav-logo { height: 28px; }
+  .landing-nav-logo-vc { height: 24px; }
+  .landing-nav-actions { gap: 6px; }
+  .landing-nav-login { font-size: 12px; padding: 6px 10px; }
+  .landing-nav-cta { font-size: 12px; padding: 7px 14px; }
+  .landing-hero { padding: 32px 20px; }
+  .hero-inner { flex-direction: column; gap: 24px; }
+  .hero-content h1 { font-size: 26px; line-height: 1.2; }
+  .hero-content p { font-size: 14px; }
+  .hero-visual { width: 100%; max-width: 280px; }
+  .landing-stats { flex-direction: column; gap: 16px; padding: 32px 20px; }
+  .landing-benefits { grid-template-columns: 1fr; padding: 32px 20px; }
+  .landing-phases { padding: 32px 20px; }
+  .landing-phases-timeline { flex-direction: column; }
+  .landing-cta-section { padding: 48px 20px; }
+  .landing-footer { padding: 32px 20px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  /* Mobile: add hamburger-free nav for internal screens */
+  .app-header { padding: 12px 16px !important; }
+  .header-search { display: none; }
+  .kpi-grid, .content-grid { grid-template-columns: 1fr !important; }
+  .admin-grid { grid-template-columns: 1fr !important; }
+  .seeding-pipeline-visual { flex-direction: column !important; }
+}
+
+@media (max-width: 480px) {
+  .landing-nav-sep { display: none; }
+  .landing-nav-logo-vc { display: none; }
+  .hero-content h1 { font-size: 22px; }
+  .btn-lg { padding: 12px 24px; font-size: 14px; }
+}
 </style>
 </head>
 <body>
@@ -3358,6 +3427,15 @@ html, body {
   </div>
 </div>
 
+<!-- Mobile Bottom Nav (hidden on desktop) -->
+<nav class="mobile-nav" id="mobile-nav" style="display:none">
+  <button onclick="goTo('home')" class="mobile-nav-btn" data-screen="home">🏠<span>Home</span></button>
+  <button onclick="goTo('conteudos')" class="mobile-nav-btn" data-screen="conteudos">📚<span>Conteúdos</span></button>
+  <button onclick="goTo('gamificacao')" class="mobile-nav-btn" data-screen="gamificacao">🏆<span>Ranking</span></button>
+  <button onclick="goTo('forum')" class="mobile-nav-btn" data-screen="forum">💬<span>Fórum</span></button>
+  <button onclick="goTo('mapa')" class="mobile-nav-btn" data-screen="mapa">🗺️<span>Mais</span></button>
+</nav>
+
 <!-- Powered by -->
 <div class="powered-footer" id="powered-footer" style="display:none">
   Powered by <strong>TrendsOn</strong>
@@ -3376,19 +3454,32 @@ function goTo(id) {
   var screens = document.querySelectorAll('.screen');
   screens.forEach(function(s) {
     s.classList.remove('active', 'fade-in');
-    s.style.display = '';  /* remove inline override — deixa o CSS .screen{display:none} agir */
+    s.style.display = 'none';  /* force hide via inline */
   });
 
   var t = document.getElementById('screen-' + id);
   if (!t) return;
 
-  t.style.display = '';   /* remove qualquer inline override antes de ativar */
-  void t.offsetWidth;     /* force reflow para garantir a animação */
+  t.style.display = 'block';  /* force show via inline */
+  void t.offsetWidth;          /* force reflow para garantir a animação */
   t.classList.add('active', 'fade-in');
   currentScreen = id;
 
+  /* scroll to top when navigating */
+  t.scrollTop = 0;
+
   var pf = document.getElementById('powered-footer');
-  if (pf) pf.style.display = (id !== 'landing') ? 'block' : 'none';
+  if (pf) pf.style.display = (id !== 'landing' && id !== 'cadastro') ? 'block' : 'none';
+
+  /* Mobile bottom nav */
+  var mn = document.getElementById('mobile-nav');
+  if (mn) {
+    var showMobileNav = (id !== 'landing' && id !== 'cadastro') && window.innerWidth <= 768;
+    mn.style.display = showMobileNav ? 'flex' : 'none';
+    mn.querySelectorAll('.mobile-nav-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-screen') === id);
+    });
+  }
 
   if (id === 'landing') setTimeout(animateCounters, 300);
 }
