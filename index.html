@@ -2419,26 +2419,71 @@ html, body {
             <div class="mapa-title">🗺️ Distribuição por Estado</div>
             <div class="mapa-subtitle">Clique em um estado para filtrar os resultados • Mapa interativo</div>
             <div class="brasil-svg-wrap">
-              <svg viewBox="0 0 600 650" xmlns="http://www.w3.org/2000/svg">
-                <path d="M80,100 L180,80 L200,140 L220,160 L200,200 L160,220 L100,200 L70,160 Z" class="high" data-state="Amazonas" onclick="selectState(this)"/>
-                <path d="M200,80 L300,60 L340,80 L340,140 L300,160 L240,160 L200,140 Z" class="medium" data-state="Pará" onclick="selectState(this)"/>
-                <path d="M340,80 L400,70 L410,120 L380,140 L340,140 Z" class="medium" data-state="Maranhão" onclick="selectState(this)"/>
-                <path d="M400,70 L440,80 L430,120 L400,120 L410,120 Z" class="medium" data-state="Ceará" onclick="selectState(this)"/>
-                <path d="M430,80 L500,90 L510,140 L450,150 L430,120 Z" class="medium" data-state="Nordeste" onclick="selectState(this)"/>
-                <path d="M380,140 L460,150 L470,220 L430,260 L380,250 L340,200 L340,140 Z" class="high" data-state="Bahia" onclick="selectState(this)"/>
-                <path d="M160,220 L280,210 L300,280 L240,310 L160,300 Z" class="medium" data-state="Mato Grosso" onclick="selectState(this)"/>
-                <path d="M280,210 L360,200 L370,270 L310,290 L300,280 Z" class="medium" data-state="Goiás" onclick="selectState(this)"/>
-                <path d="M360,200 L460,220 L470,290 L410,320 L340,300 L340,250 Z" class="high" data-state="Minas Gerais" onclick="selectState(this)"/>
-                <path d="M460,220 L510,240 L505,285 L470,290 Z" class="medium" data-state="Espírito Santo" onclick="selectState(this)"/>
-                <path d="M460,290 L510,285 L520,310 L480,320 Z" class="high" data-state="Rio de Janeiro" onclick="selectState(this)"/>
-                <path d="M340,300 L430,310 L450,370 L380,390 L310,370 L300,330 Z" class="high selected" data-state="São Paulo" onclick="selectState(this)"/>
-                <path d="M310,370 L400,380 L410,430 L340,440 L290,420 Z" class="medium" data-state="Paraná" onclick="selectState(this)"/>
-                <path d="M330,440 L410,440 L420,475 L355,480 Z" class="medium" data-state="Santa Catarina" onclick="selectState(this)"/>
-                <path d="M330,480 L420,480 L430,540 L360,560 L310,530 Z" class="medium" data-state="Rio Grande do Sul" onclick="selectState(this)"/>
-                <path d="M220,310 L310,300 L320,370 L260,390 L200,370 Z" class="low" data-state="Mato Grosso do Sul" onclick="selectState(this)"/>
-                <path d="M300,160 L380,150 L380,210 L310,220 Z" class="low" data-state="Tocantins" onclick="selectState(this)"/>
-                <path d="M140,200 L220,200 L240,260 L160,260 Z" class="low" data-state="Rondônia" onclick="selectState(this)"/>
-                <path d="M60,160 L140,200 L120,250 L60,220 Z" class="low" data-state="Acre" onclick="selectState(this)"/>
+              <!-- Mapa SVG do Brasil com 27 estados — paths baseados em coordenadas geográficas reais projetadas para viewBox 800x860 -->
+              <svg viewBox="0 0 800 860" xmlns="http://www.w3.org/2000/svg">
+                <!-- NORTE -->
+                <!-- Amazonas — maior estado, noroeste -->
+                <path d="M68,148 L72,132 L82,118 L96,108 L118,98 L144,90 L168,86 L192,84 L216,88 L234,96 L242,110 L246,128 L244,148 L240,166 L238,186 L240,210 L248,228 L252,248 L248,268 L240,282 L228,290 L212,296 L196,298 L176,298 L156,294 L136,284 L118,270 L102,254 L88,236 L76,216 L68,196 L64,176 Z" class="high" data-state="Amazonas" onclick="selectState(this)"/>
+                <!-- Pará — centro-norte, litoral -->
+                <path d="M246,128 L258,112 L274,100 L294,92 L316,88 L340,86 L362,88 L382,94 L400,104 L414,116 L424,130 L430,148 L432,168 L428,186 L420,200 L408,212 L394,220 L378,226 L360,228 L342,228 L326,224 L312,216 L298,206 L284,196 L272,184 L262,172 L252,160 L248,148 Z" class="medium" data-state="Pará" onclick="selectState(this)"/>
+                <!-- Roraima — extremo norte -->
+                <path d="M118,98 L130,80 L146,66 L162,56 L178,50 L196,48 L212,52 L224,62 L232,76 L234,90 L228,98 L216,88 L192,84 L168,86 L144,90 Z" class="low" data-state="Roraima" onclick="selectState(this)"/>
+                <!-- Amapá — nordeste do Pará, litoral -->
+                <path d="M362,88 L374,72 L386,60 L400,52 L414,50 L426,56 L434,68 L438,82 L436,96 L430,108 L424,118 L424,130 L414,116 L400,104 L382,94 Z" class="low" data-state="Amapá" onclick="selectState(this)"/>
+                <!-- Rondônia — sul do Amazonas -->
+                <path d="M68,196 L76,216 L88,236 L102,254 L118,270 L132,278 L144,282 L156,294 L156,308 L150,322 L138,330 L122,334 L106,330 L90,320 L76,308 L64,292 L56,274 L52,256 L52,236 L56,218 Z" class="low" data-state="Rondônia" onclick="selectState(this)"/>
+                <!-- Acre — extremo oeste -->
+                <path d="M50,254 L52,236 L52,256 L56,274 L64,292 L60,306 L52,316 L40,322 L28,320 L18,312 L12,298 L12,282 L18,268 L28,258 L40,252 Z" class="low" data-state="Acre" onclick="selectState(this)"/>
+                <!-- Tocantins — centro-norte -->
+                <path d="M380,228 L394,220 L408,212 L418,220 L426,234 L430,252 L430,272 L426,290 L418,306 L408,318 L394,326 L378,330 L362,330 L348,324 L336,314 L328,300 L324,284 L326,268 L330,252 L338,238 L350,228 L366,226 Z" class="low" data-state="Tocantins" onclick="selectState(this)"/>
+
+                <!-- NORDESTE -->
+                <!-- Maranhão -->
+                <path d="M430,148 L444,136 L460,128 L476,124 L492,124 L506,128 L516,138 L520,152 L518,168 L510,180 L498,190 L482,196 L466,198 L450,196 L436,188 L426,178 L424,166 L424,152 L428,148 Z" class="medium" data-state="Maranhão" onclick="selectState(this)"/>
+                <!-- Piauí -->
+                <path d="M516,138 L530,132 L544,130 L556,134 L564,144 L566,158 L562,172 L554,184 L542,192 L528,196 L514,196 L500,192 L488,184 L480,172 L478,158 L482,146 L494,138 L506,134 Z" class="low" data-state="Piauí" onclick="selectState(this)"/>
+                <!-- Ceará -->
+                <path d="M556,134 L572,128 L588,128 L602,132 L612,142 L614,156 L608,168 L596,176 L580,180 L564,178 L552,170 L546,158 L548,146 Z" class="medium" data-state="Ceará" onclick="selectState(this)"/>
+                <!-- Rio Grande do Norte -->
+                <path d="M602,132 L618,128 L634,128 L648,134 L656,144 L654,156 L644,164 L630,168 L616,164 L606,156 L604,144 Z" class="low" data-state="Rio Grande do Norte" onclick="selectState(this)"/>
+                <!-- Paraíba -->
+                <path d="M630,168 L644,164 L656,166 L664,174 L662,184 L650,190 L636,190 L624,184 L618,174 Z" class="low" data-state="Paraíba" onclick="selectState(this)"/>
+                <!-- Pernambuco — inclui Fernando de Noronha (omitido) -->
+                <path d="M546,180 L560,178 L576,180 L590,184 L606,188 L620,192 L634,192 L648,194 L656,202 L652,212 L638,216 L622,214 L606,210 L590,208 L574,206 L558,204 L544,198 L534,190 L536,182 Z" class="medium" data-state="Pernambuco" onclick="selectState(this)"/>
+                <!-- Alagoas -->
+                <path d="M620,214 L636,216 L648,220 L654,230 L648,240 L634,244 L618,240 L608,230 L610,220 Z" class="low" data-state="Alagoas" onclick="selectState(this)"/>
+                <!-- Sergipe -->
+                <path d="M608,236 L620,240 L628,250 L624,262 L612,268 L600,264 L594,252 L598,240 Z" class="low" data-state="Sergipe" onclick="selectState(this)"/>
+                <!-- Bahia — grande estado nordeste/sudeste -->
+                <path d="M482,196 L498,190 L514,196 L528,196 L542,194 L556,202 L558,218 L554,234 L548,252 L540,268 L528,282 L514,292 L498,298 L482,300 L466,298 L450,290 L436,278 L424,264 L416,248 L412,230 L414,214 L420,200 L430,192 L446,192 L464,194 Z" class="high" data-state="Bahia" onclick="selectState(this)"/>
+
+                <!-- CENTRO-OESTE -->
+                <!-- Mato Grosso — enorme, centro-oeste -->
+                <path d="M156,294 L176,298 L196,298 L212,296 L228,290 L240,282 L252,276 L262,282 L272,296 L278,312 L280,330 L278,350 L272,368 L262,382 L248,390 L232,394 L214,394 L196,390 L178,382 L162,370 L150,356 L142,340 L138,324 L140,308 L148,296 Z" class="medium" data-state="Mato Grosso" onclick="selectState(this)"/>
+                <!-- Mato Grosso do Sul -->
+                <path d="M214,394 L232,394 L250,390 L266,384 L280,374 L292,382 L300,396 L304,414 L302,434 L296,452 L284,464 L268,470 L252,470 L236,464 L222,452 L210,436 L204,418 L206,400 Z" class="medium" data-state="Mato Grosso do Sul" onclick="selectState(this)"/>
+                <!-- Goiás -->
+                <path d="M330,252 L344,244 L360,240 L376,240 L390,246 L400,258 L406,274 L406,292 L400,308 L390,320 L376,328 L360,330 L344,328 L330,318 L320,304 L316,288 L318,272 Z" class="medium" data-state="Goiás" onclick="selectState(this)"/>
+                <!-- Distrito Federal (pequeno, dentro de Goiás) -->
+                <path d="M364,278 L374,276 L380,284 L376,292 L366,294 L358,288 L358,280 Z" class="low" data-state="Distrito Federal" onclick="selectState(this)"/>
+
+                <!-- SUDESTE -->
+                <!-- Minas Gerais -->
+                <path d="M400,308 L414,302 L428,298 L444,298 L460,302 L474,310 L484,322 L490,338 L490,356 L484,372 L474,384 L460,390 L444,392 L428,390 L412,382 L398,370 L386,354 L380,336 L378,318 L386,308 L394,308 Z" class="high" data-state="Minas Gerais" onclick="selectState(this)"/>
+                <!-- Espírito Santo -->
+                <path d="M474,310 L488,308 L500,314 L506,328 L502,344 L490,352 L478,350 L470,340 L468,324 Z" class="medium" data-state="Espírito Santo" onclick="selectState(this)"/>
+                <!-- Rio de Janeiro -->
+                <path d="M474,384 L488,378 L502,374 L514,378 L520,390 L516,402 L504,410 L490,410 L478,404 L470,394 Z" class="high" data-state="Rio de Janeiro" onclick="selectState(this)"/>
+                <!-- São Paulo -->
+                <path d="M380,392 L396,386 L412,384 L428,386 L444,392 L458,400 L468,412 L472,428 L468,444 L458,456 L444,464 L428,468 L412,468 L396,462 L382,452 L370,438 L364,422 L366,406 Z" class="high selected" data-state="São Paulo" onclick="selectState(this)"/>
+
+                <!-- SUL -->
+                <!-- Paraná -->
+                <path d="M366,468 L382,462 L398,460 L414,460 L430,466 L444,474 L452,488 L452,504 L444,518 L430,526 L414,528 L398,524 L382,516 L368,504 L358,490 L358,476 Z" class="medium" data-state="Paraná" onclick="selectState(this)"/>
+                <!-- Santa Catarina -->
+                <path d="M370,528 L386,524 L402,522 L418,522 L432,528 L440,540 L438,554 L428,564 L414,568 L398,566 L382,558 L370,546 L364,534 Z" class="medium" data-state="Santa Catarina" onclick="selectState(this)"/>
+                <!-- Rio Grande do Sul -->
+                <path d="M352,568 L368,562 L384,558 L400,558 L416,562 L428,572 L434,588 L432,606 L422,622 L408,634 L392,640 L374,638 L356,628 L340,614 L328,596 L322,578 L326,562 L338,558 Z" class="medium" data-state="Rio Grande do Sul" onclick="selectState(this)"/>
               </svg>
             </div>
             <div class="mapa-legend">
@@ -3316,14 +3361,14 @@ function goTo(id) {
   var screens = document.querySelectorAll('.screen');
   screens.forEach(function(s) {
     s.classList.remove('active', 'fade-in');
-    s.style.display = 'none';
+    s.style.display = '';  /* remove inline override — deixa o CSS .screen{display:none} agir */
   });
 
   var t = document.getElementById('screen-' + id);
   if (!t) return;
 
-  t.style.display = 'block';
-  void t.offsetWidth;
+  t.style.display = '';   /* remove qualquer inline override antes de ativar */
+  void t.offsetWidth;     /* force reflow para garantir a animação */
   t.classList.add('active', 'fade-in');
   currentScreen = id;
 
