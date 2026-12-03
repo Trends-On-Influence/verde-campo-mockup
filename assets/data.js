@@ -109,14 +109,14 @@
   if (salvador[1]) Object.assign(salvador[1], { name: 'Dra. Camila Rocha', first: 'Camila', ig: '@camilarocha.nutri', igLinked: true, followers: 21900, engagement: 6.4, status: 'recadastrada', specialties: ['Materno-infantil'], points: 2210 });
 
   const CONTENTS = [
-    { id: 'c1', cat: 'Ciência', title: 'Lactose zero: o que a evidência diz sobre tolerância e adesão', min: 6, week: 'Semana 48', tone: 'teal', exclusive: true, pts: 10, summary: 'Revisão de 14 estudos sobre consumo de lácteos sem lactose e impacto na adesão a planos alimentares.' },
-    { id: 'c2', cat: 'Receitas', title: '5 lanches de verão com iogurte natural para levar à academia', min: 4, week: 'Semana 48', tone: 'leaf', exclusive: false, pts: 5, summary: 'Receitas rápidas com macros calculados, prontas para compartilhar com pacientes.' },
-    { id: 'c3', cat: 'Material para pacientes', title: 'Guia ilustrado: proteína ao longo do dia para idosos', min: 3, week: 'Semana 47', tone: 'sun', exclusive: true, pts: 10, summary: 'PDF editável com a sua marca e CRN para entregar no consultório.' },
-    { id: 'c4', cat: 'Produtos', title: 'Ficha técnica: linha Verde Campo Whey Zero Lactose', min: 2, week: 'Semana 47', tone: 'teal', exclusive: true, pts: 5, summary: 'Composição, aminograma e sugestões de uso clínico.' },
-    { id: 'c5', cat: 'Ciência', title: 'Microbiota e fermentados: quando recomendar kefir e iogurte', min: 8, week: 'Semana 46', tone: 'leaf', exclusive: true, pts: 10, summary: 'Quadro-resumo das indicações e contraindicações mais citadas.' },
-    { id: 'c6', cat: 'Receitas', title: 'Café da manhã em família em 10 minutos', min: 3, week: 'Semana 46', tone: 'sun', exclusive: false, pts: 5, summary: 'Ideias para rotina com crianças, com versões sem lactose.' },
-    { id: 'c7', cat: 'Material para pacientes', title: 'Cartaz de consultório: hidratação no verão', min: 1, week: 'Semana 45', tone: 'coral', exclusive: true, pts: 5, summary: 'Arte em A3 pronta para impressão.' },
-    { id: 'c8', cat: 'Ciência', title: 'Sarcopenia: estratégias proteicas com alimentos do dia a dia', min: 7, week: 'Semana 45', tone: 'teal', exclusive: true, pts: 10, summary: 'Como distribuir proteína em refeições acessíveis para o paciente idoso.' },
+    { id: 'c1', cat: 'Ciência', title: 'Lactose zero: o que a evidência diz sobre tolerância e adesão', min: 6, week: 'Semana 7', tone: 'teal', exclusive: true, pts: 10, summary: 'Revisão de 14 estudos sobre consumo de lácteos sem lactose e impacto na adesão a planos alimentares.' },
+    { id: 'c2', cat: 'Receitas', title: '5 lanches de verão com iogurte natural para levar à academia', min: 4, week: 'Semana 7', tone: 'leaf', exclusive: false, pts: 5, summary: 'Receitas rápidas com macros calculados, prontas para compartilhar com pacientes.' },
+    { id: 'c3', cat: 'Material para pacientes', title: 'Guia ilustrado: proteína ao longo do dia para idosos', min: 3, week: 'Semana 6', tone: 'sun', exclusive: true, pts: 10, summary: 'PDF editável com a sua marca e CRN para entregar no consultório.' },
+    { id: 'c4', cat: 'Produtos', title: 'Ficha técnica: linha Verde Campo Whey Zero Lactose', min: 2, week: 'Semana 6', tone: 'teal', exclusive: true, pts: 5, summary: 'Composição, aminograma e sugestões de uso clínico.' },
+    { id: 'c5', cat: 'Ciência', title: 'Microbiota e fermentados: quando recomendar kefir e iogurte', min: 8, week: 'Semana 5', tone: 'leaf', exclusive: true, pts: 10, summary: 'Quadro-resumo das indicações e contraindicações mais citadas.' },
+    { id: 'c6', cat: 'Receitas', title: 'Café da manhã em família em 10 minutos', min: 3, week: 'Semana 5', tone: 'sun', exclusive: false, pts: 5, summary: 'Ideias para rotina com crianças, com versões sem lactose.' },
+    { id: 'c7', cat: 'Material para pacientes', title: 'Cartaz de consultório: hidratação no verão', min: 1, week: 'Semana 4', tone: 'coral', exclusive: true, pts: 5, summary: 'Arte em A3 pronta para impressão.' },
+    { id: 'c8', cat: 'Ciência', title: 'Sarcopenia: estratégias proteicas com alimentos do dia a dia', min: 7, week: 'Semana 4', tone: 'teal', exclusive: true, pts: 10, summary: 'Como distribuir proteína em refeições acessíveis para o paciente idoso.' },
   ];
 
   const TRAILS = [
@@ -171,6 +171,12 @@
     { id: 'g-sp', name: 'Nutris de São Paulo', uf: 'SP', members: 4930, next: 'Workshop presencial · 25/03' },
   ];
   const THREADS = [
+    { id: 'f5', topic: 'Nutrição clínica', title: 'Intolerância à lactose autodiagnosticada: como vocês conduzem?', author: 'Dra. Renata Alves', city: 'Lavras/MG', replies: 2, likes: 16, ago: '3 h', views: 280, mine: true,
+      body: 'Recebo muitos pacientes que cortaram todos os lácteos por conta própria, sem exame. Antes de liberar, faço um teste gradual com versões zero lactose e iogurte. Como vocês estruturam essa reintrodução?',
+      replies_list: [
+        { author: 'Dra. Larissa Pires', city: 'Recife/PE', ago: '2 h', likes: 7, text: 'Começo por queijos maturados e iogurte, que costumam ser bem tolerados, e registro sintomas por 2 semanas antes de avançar.' },
+        { author: 'Dr. Felipe Andrade', city: 'Porto Alegre/RS', ago: '1 h', likes: 3, text: 'Peço o teste de hidrogênio expirado quando o paciente tem sintomas intensos. Para os leves, a reintrodução gradual resolve.' },
+      ] },
     { id: 'f1', topic: 'Nutrição esportiva', title: 'Como vocês ajustam proteína para atletas veganos que aceitam lácteos?', author: 'Dra. Paula Freitas', city: 'Curitiba/PR', replies: 18, likes: 42, ago: '2 h', views: 640,
       body: 'Tenho atendido corredores que se dizem "veganos flexíveis": cortaram carne, mas aceitam iogurte e queijo. Estou chegando em 1,6 g/kg com bastante leguminosa e um lácteo proteico por dia. Vocês fracionam diferente? Usam lácteo no pós-treino ou preferem distribuir ao longo do dia?',
       replies_list: [

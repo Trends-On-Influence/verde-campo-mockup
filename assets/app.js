@@ -31,7 +31,7 @@
     rdLog: [],
     signup: null,
     customChallenges: [], customTrails: [], customRewards: [], rewardStock: {},
-    pointRules: [['Cadastro completo', 150], ['Ler conteúdo exclusivo', 30], ['Aula concluída', 40], ['Trilha concluída', 200], ['Resposta na comunidade', 10], ['Melhor resposta', 50], ['Post validado com hashtag', 300], ['Presença em evento', 250]],
+    pointRules: [['Cadastro completo', 150], ['Ler conteúdo (máximo por item)', 10], ['Aula concluída', 30], ['Trilha concluída', 200], ['Nova discussão', 20], ['Resposta na comunidade', 10], ['Melhor resposta', 50], ['Post validado com hashtag', 300], ['Presença em evento', 100]],
     igValidate: [], igFav: [], igRights: [], modActions: {},
   });
 
@@ -357,7 +357,8 @@
     toast, modal, modalH, closeModal, drawer, closeDrawer, tour,
     addPoints(n, why) { S.me.points += n; S.me.lifetime = (S.me.lifetime != null ? S.me.lifetime : S.me.points - n) + n; save(); toast('+' + n + ' pontos · ' + why, 'star'); },
     notify(n) { S.notifs.unshift(Object.assign({ id: 'n' + Date.now(), unread: true }, n)); save(); },
-    journeys: [],
+    journeys: [], LEVELS,
+    rule(name, def) { const r = (S.pointRules || []).find((x) => x[0] === name); return r ? r[1] : def; },
     challenges() { return (S.customChallenges || []).concat(VC.CHALLENGES); },
     trailsAll() { return VC.TRAILS.concat(S.customTrails || []); },
     rewards() { return VC.REWARDS.concat(S.customRewards || []).map((r) => (S.rewardStock && S.rewardStock[r.id] != null ? Object.assign({}, r, { stock: S.rewardStock[r.id] }) : r)); },
