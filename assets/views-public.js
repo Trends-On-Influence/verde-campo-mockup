@@ -40,9 +40,9 @@
               <div class="row-between small"><span class="strong">Trilha: Lácteos na prática clínica</span><span class="muted">2/6</span></div>
               <div class="progress"><i style="width:33%"></i></div>
             </div>
-            <div class="row" style="margin-top:14px;padding:12px;border-radius:12px;background:var(--sun-100)">${icon('flame', 18)}<div class="small"><b>Desafio Verão com Verde Campo</b><div class="muted">+500 pts · termina em 31/01</div></div></div>
+            <div class="row" style="margin-top:14px;padding:12px;border-radius:12px;background:var(--sun-100)">${icon('flame', 18)}<div class="small"><b>Desafio Verão com Verde Campo</b><div class="muted">+500 pts · termina em 31/03</div></div></div>
           </div>
-          <div class="float" style="left:-40px;bottom:-26px"><span class="ico tag leaf" style="padding:0;width:34px;height:34px;justify-content:center">${icon('calendar', 16)}</span><div>Café com Nutris<div class="small muted" style="font-weight:600">Salvador · 21/01</div></div></div>
+          <div class="float" style="left:-40px;bottom:-26px"><span class="ico tag leaf" style="padding:0;width:34px;height:34px;justify-content:center">${icon('calendar', 16)}</span><div>Café com Nutris<div class="small muted" style="font-weight:600">Salvador · 18/03</div></div></div>
           <div class="float" style="right:-20px;top:-18px"><span class="ico tag sun" style="padding:0;width:34px;height:34px;justify-content:center">${icon('gift', 16)}</span><div>Kit degustação<div class="small muted" style="font-weight:600">resgatado com pontos</div></div></div>
         </div>
       </section>

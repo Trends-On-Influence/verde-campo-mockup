@@ -127,9 +127,9 @@
   ];
 
   const CHALLENGES = [
-    { id: 'd1', title: 'Verão com Verde Campo', desc: 'Publique um Reels com uma receita de verão usando um produto Verde Campo e a hashtag #EspaçoNutriVerão.', pts: 500, ends: '31/01', participants: 1284, tone: 'sun', steps: ['Inscreva-se no desafio', 'Publique o Reels com #EspaçoNutriVerão', 'A plataforma identifica o post automaticamente', 'Pontos creditados após validação'] },
+    { id: 'd1', title: 'Verão com Verde Campo', desc: 'Publique um Reels com uma receita de verão usando um produto Verde Campo e a hashtag #EspaçoNutriVerão.', pts: 500, ends: '31/03', participants: 1284, tone: 'sun', steps: ['Inscreva-se no desafio', 'Publique o Reels com #EspaçoNutriVerão', 'A plataforma identifica o post automaticamente', 'Pontos creditados após validação'] },
     { id: 'd2', title: 'Perfil 100% completo', desc: 'Complete o seu cadastro com especialidade, cidade e Instagram.', pts: 150, ends: 'contínuo', participants: 9812, tone: 'teal', steps: ['Preencha os dados profissionais', 'Informe cidade e área de atuação', 'Adicione seu Instagram'] },
-    { id: 'd3', title: 'Maratona de conteúdo', desc: 'Leia 4 conteúdos exclusivos em dezembro.', pts: 120, ends: '31/12', participants: 3410, tone: 'leaf', steps: ['Leia 4 conteúdos marcados como exclusivos'] },
+    { id: 'd3', title: 'Maratona de conteúdo', desc: 'Leia 4 conteúdos exclusivos em fevereiro.', pts: 120, ends: '28/02', participants: 3410, tone: 'leaf', steps: ['Leia 4 conteúdos marcados como exclusivos'] },
   ];
 
   const REWARDS = [
@@ -140,9 +140,9 @@
   ];
 
   const EVENTS = [
-    { id: 'e1', title: 'Café com Nutris — Salvador', city: 'Salvador', uf: 'BA', date: '2027-01-21', time: '9h', place: 'Hotel Fasano Salvador', invited: 0, confirmed: 0, capacity: 40, status: 'rascunho', fromJourney: true },
-    { id: 'e2', title: 'Workshop Lácteos & Esporte', city: 'Belo Horizonte', uf: 'MG', date: '2027-02-04', time: '19h', place: 'Espaço Savassi', invited: 180, confirmed: 64, capacity: 80, status: 'convites enviados' },
-    { id: 'e3', title: 'Live: Proteína no envelhecimento', city: 'Online', uf: '—', date: '2026-12-15', time: '20h', place: 'Transmissão na plataforma', invited: 26000, confirmed: 1890, capacity: 5000, status: 'convites enviados' },
+    { id: 'e1', title: 'Café com Nutris — Salvador', city: 'Salvador', uf: 'BA', date: '2027-03-18', time: '9h', place: 'Hotel Fasano Salvador', invited: 0, confirmed: 0, capacity: 40, status: 'rascunho', fromJourney: true },
+    { id: 'e2', title: 'Workshop Lácteos & Esporte', city: 'Belo Horizonte', uf: 'MG', date: '2027-03-04', time: '19h', place: 'Espaço Savassi', invited: 180, confirmed: 64, capacity: 80, status: 'convites enviados' },
+    { id: 'e3', title: 'Live: Proteína no envelhecimento', city: 'Online', uf: '—', date: '2027-02-25', time: '20h', place: 'Transmissão na plataforma', invited: 26000, confirmed: 1890, capacity: 5000, status: 'convites enviados' },
   ];
 
   const SEEDING = [
@@ -152,17 +152,51 @@
       funnel: { selecionadas: 0, confirmaram: 0, enviados: 0, entregues: 0, postaram: 0 }, recipients: [],
     },
     {
-      id: 's2', title: 'Linha Whey Zero Lactose', product: 'Whey Zero Lactose 450g', date: 'Out/2026', status: 'concluída',
+      id: 's2', title: 'Linha Whey Zero Lactose', product: 'Whey Zero Lactose 450g', date: 'Jan/2027', status: 'concluída',
       criteria: 'Esportiva · SP, RJ, MG · seguidores ≥ 5 mil',
       funnel: { selecionadas: 60, confirmaram: 54, enviados: 54, entregues: 52, postaram: 41 }, recipients: 'auto',
     },
   ];
 
+  const TOPICS = [
+    { id: 'esportiva', name: 'Nutrição esportiva', icon: 'trophy', tone: 'teal', desc: 'Performance, hipertrofia, hidratação e suplementação com base em evidência.', members: 4120, mod: 'Dra. Ana Brandão (CRN-3)' },
+    { id: 'materno', name: 'Materno-infantil', icon: 'heart', tone: 'coral', desc: 'Gestação, amamentação, introdução alimentar e alergias na infância.', members: 3380, mod: 'Dra. Camila Rocha (CRN-5)' },
+    { id: 'consultorio', name: 'Consultório', icon: 'users', tone: 'leaf', desc: 'Gestão do consultório, adesão do paciente, materiais e precificação.', members: 5210, mod: 'Equipe Verde Campo' },
+    { id: 'redes', name: 'Redes sociais', icon: 'instagram', tone: 'violet', desc: 'Conteúdo, ética em parcerias com marcas e crescimento no Instagram.', members: 2870, mod: 'Equipe TrendsOn' },
+    { id: 'clinica', name: 'Nutrição clínica', icon: 'shield', tone: 'sun', desc: 'Intolerâncias, doenças crônicas, microbiota e evidências recentes.', members: 3960, mod: 'Dra. Renata Alves (CRN-9)' },
+  ];
+  const GROUPS = [
+    { id: 'g-ba', name: 'Nutris da Bahia', uf: 'BA', members: 612, next: 'Encontro em Salvador · 18/03' },
+    { id: 'g-mg', name: 'Nutris de Minas', uf: 'MG', members: 1840, next: 'Live regional · 10/03' },
+    { id: 'g-sp', name: 'Nutris de São Paulo', uf: 'SP', members: 4930, next: 'Workshop presencial · 25/03' },
+  ];
   const THREADS = [
-    { id: 'f1', topic: 'Nutrição esportiva', title: 'Como vocês ajustam proteína para atletas veganos que aceitam lácteos?', author: 'Dra. Paula Freitas', city: 'Curitiba/PR', replies: 18, likes: 42, ago: '2 h' },
-    { id: 'f2', topic: 'Consultório', title: 'Materiais impressos ainda funcionam com pacientes mais jovens?', author: 'Dra. Larissa Pires', city: 'Recife/PE', replies: 9, likes: 21, ago: '5 h' },
-    { id: 'f3', topic: 'Materno-infantil', title: 'Introdução alimentar e iogurte natural: a partir de quando?', author: 'Dra. Camila Rocha', city: 'Salvador/BA', replies: 31, likes: 77, ago: 'ontem' },
-    { id: 'f4', topic: 'Redes sociais', title: 'Parcerias com marcas: como vocês comunicam isso ao paciente?', author: 'Dra. Beatriz Nogueira', city: 'São Paulo/SP', replies: 14, likes: 38, ago: 'ontem' },
+    { id: 'f1', topic: 'Nutrição esportiva', title: 'Como vocês ajustam proteína para atletas veganos que aceitam lácteos?', author: 'Dra. Paula Freitas', city: 'Curitiba/PR', replies: 18, likes: 42, ago: '2 h', views: 640,
+      body: 'Tenho atendido corredores que se dizem "veganos flexíveis": cortaram carne, mas aceitam iogurte e queijo. Estou chegando em 1,6 g/kg com bastante leguminosa e um lácteo proteico por dia. Vocês fracionam diferente? Usam lácteo no pós-treino ou preferem distribuir ao longo do dia?',
+      replies_list: [
+        { author: 'Dra. Ana Brandão', city: 'Belo Horizonte/MG', ago: '1 h', likes: 24, best: true, text: 'Distribuo em 4 refeições com 0,3–0,4 g/kg cada. O lácteo proteico entra no pós-treino pela leucina; o restante vem de leguminosa + cereal. Para quem treina de manhã cedo, o iogurte antes de dormir ajuda bastante.' },
+        { author: 'Equipe Verde Campo', city: 'Nutrição Verde Campo', ago: '58 min', likes: 15, official: true, text: 'Deixamos na biblioteca a tabela de composição dos nossos lácteos proteicos (proteína, leucina e lactose por porção) para facilitar o cálculo. Está em Conteúdos › Esportiva.' },
+        { author: 'Dr. Felipe Andrade', city: 'Porto Alegre/RS', ago: '40 min', likes: 6, text: 'Mesmo esquema aqui. Só atenção com quem tem baixa tolerância à lactose: vale optar pelas versões zero lactose.' },
+      ] },
+    { id: 'f2', topic: 'Consultório', title: 'Materiais impressos ainda funcionam com pacientes mais jovens?', author: 'Dra. Larissa Pires', city: 'Recife/PE', replies: 9, likes: 21, ago: '5 h', views: 310,
+      body: 'Percebi que pacientes abaixo dos 30 quase não levam o material impresso. Estou testando mandar o PDF pelo WhatsApp logo após a consulta. Alguém já mediu adesão de um formato vs. outro?',
+      replies_list: [
+        { author: 'Dra. Beatriz Nogueira', city: 'São Paulo/SP', ago: '4 h', likes: 11, best: true, text: 'Mando o PDF personalizado (com meu nome e CRN) no WhatsApp e imprimo só para quem pede. O retorno na consulta seguinte melhorou bastante.' },
+        { author: 'Dra. Helena Dias', city: 'Fortaleza/CE', ago: '3 h', likes: 4, text: 'Os materiais da plataforma já saem com nosso CRN, isso ajudou a parecer menos "propaganda de marca".' },
+      ] },
+    { id: 'f3', topic: 'Materno-infantil', title: 'Introdução alimentar e iogurte natural: a partir de quando?', author: 'Dra. Camila Rocha', city: 'Salvador/BA', replies: 31, likes: 77, ago: 'ontem', views: 1820,
+      body: 'Muitas mães me perguntam sobre iogurte natural antes de 1 ano. Sigo o guia do Ministério da Saúde, mas queria ouvir como vocês orientam na prática, principalmente em famílias com histórico de APLV.',
+      replies_list: [
+        { author: 'Dra. Juliana Moura', city: 'Salvador/BA', ago: 'ontem', likes: 19, best: true, text: 'Sem histórico de alergia, oriento iogurte natural integral sem açúcar a partir dos 6 meses, como parte das refeições, nunca substituindo o leite materno. Com histórico de APLV, só após avaliação do pediatra.' },
+        { author: 'Equipe Verde Campo', city: 'Nutrição Verde Campo', ago: 'ontem', likes: 12, official: true, text: 'Publicamos um material para pais sobre introdução de lácteos, revisado por nutricionista materno-infantil. Você pode baixá-lo com seu nome e CRN em Conteúdos.' },
+        { author: 'Dra. Mariana Lima', city: 'Goiânia/GO', ago: '20 h', likes: 3, text: 'Ótima discussão! Alguém tem referência recente sobre exposição precoce e tolerância?' },
+      ] },
+    { id: 'f4', topic: 'Redes sociais', title: 'Parcerias com marcas: como vocês comunicam isso ao paciente?', author: 'Dra. Beatriz Nogueira', city: 'São Paulo/SP', replies: 14, likes: 38, ago: 'ontem', views: 920,
+      body: 'Recebi produtos para testar e quero falar disso no Instagram sem perder credibilidade. Como vocês sinalizam a parceria e o que o CFN permite?',
+      replies_list: [
+        { author: 'Equipe TrendsOn', city: 'Influência · TrendsOn', ago: 'ontem', likes: 17, official: true, text: 'Use sempre #publi ou "recebido" quando o produto foi enviado, e fale da sua experiência real. O guia de boas práticas (CFN + CONAR) está na trilha "Nutri nas redes".' },
+        { author: 'Dra. Paula Freitas', city: 'Curitiba/PR', ago: '22 h', likes: 8, text: 'Eu conto o porquê de indicar o produto (composição, rótulo). Os pacientes gostam da transparência.' },
+      ] },
   ];
 
   const IG_POSTS = [
@@ -178,7 +212,7 @@
 
   window.VC = {
     UF, GRID, SPECIALTIES, WORKPLACES, INTERESTS, nutris, total,
-    CONTENTS, TRAILS, CHALLENGES, REWARDS, EVENTS, SEEDING, THREADS, IG_POSTS,
+    CONTENTS, TRAILS, CHALLENGES, REWARDS, EVENTS, SEEDING, THREADS, TOPICS, GROUPS, IG_POSTS,
     // Quantas nutricionistas a amostra representa (para escalar contagens exibidas)
     scale: total / nutris.length,
   };

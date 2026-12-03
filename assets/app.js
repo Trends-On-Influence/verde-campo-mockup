@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const VC = window.VC;
-  const STORE_KEY = 'espaco-nutri-mockup-v3';
+  const STORE_KEY = 'espaco-nutri-mockup-v4';
 
   // ---------------------------------------------------------------- estado
   const defaults = () => ({
@@ -25,11 +25,14 @@
     seedingAddress: null,
     notifs: [
       { id: 'n1', icon: 'book', tone: 'teal', title: 'Novo conteúdo da semana', text: 'Lactose zero: o que a evidência diz', go: '/app/conteudos/c1', unread: true },
-      { id: 'n2', icon: 'trophy', tone: 'sun', title: 'Desafio aberto: Verão com Verde Campo', text: 'Vale 500 pontos até 31/01', go: '/app/desafios', unread: true },
-      { id: 'n3', icon: 'calendar', tone: 'leaf', title: 'Live dia 15/12 às 20h', text: 'Proteína no envelhecimento', go: '/app/eventos', unread: false },
+      { id: 'n2', icon: 'trophy', tone: 'sun', title: 'Desafio aberto: Verão com Verde Campo', text: 'Vale 500 pontos até 31/03', go: '/app/desafios', unread: true },
+      { id: 'n3', icon: 'calendar', tone: 'leaf', title: 'Live dia 25/02 às 20h', text: 'Proteína no envelhecimento', go: '/app/eventos', unread: false },
     ],
     rdLog: [],
     signup: null,
+    customChallenges: [], customTrails: [], customRewards: [], rewardStock: {},
+    pointRules: [['Cadastro completo', 150], ['Ler conteúdo exclusivo', 30], ['Aula concluída', 40], ['Trilha concluída', 200], ['Resposta na comunidade', 10], ['Melhor resposta', 50], ['Post validado com hashtag', 300], ['Presença em evento', 250]],
+    igValidate: [], igFav: [], igRights: [], modActions: {},
   });
 
   let S;
@@ -138,7 +141,9 @@
         <button class="${group === 'nutri' ? 'on' : ''}" data-go="/app">${icon('user', 15)}<span>Nutricionista</span></button>
         <button class="${group === 'admin' ? 'on' : ''}" data-go="/admin">${icon('dashboard', 15)}<span>Verde Campo</span></button>
       </div>
+      <span class="scenario" title="Números do painel simulam o programa 6 semanas após o lançamento (jan/2027)">${icon('clock', 13)}<span class="lbl-hide">Cenário simulado: fev/2027</span></span>
       <div class="spacer"></div>
+      <button class="dbtn" data-act="feedback" title="Deixar um comentário sobre esta tela">${icon('message', 15)}<span class="lbl-hide">Comentar tela</span></button>
       <button class="dbtn primary" data-act="journeys">${icon('route', 15)}<span class="lbl-hide">Jornadas guiadas</span></button>
       <button class="dbtn ${group === 'meta' ? 'on' : ''}" data-go="/escopo">${icon('list', 15)}<span class="lbl-hide">Escopo e fases</span></button>
       <label class="switch ${S.phases ? 'on' : ''}" data-act="toggle-phases" title="Mostrar em qual fase cada módulo entra"><i></i><span class="lbl-hide">Fases</span></label>
@@ -210,6 +215,8 @@
           ${navLink(cur, '/admin/eventos', 'calendar', 'Eventos regionais', 2)}
           ${navLink(cur, '/admin/instagram', 'instagram', 'Instagram', 2)}
           ${navLink(cur, '/admin/gamificacao', 'trophy', 'Desafios e prêmios', 2)}
+          ${navLink(cur, '/admin/trilhas', 'cap', 'Trilhas', 2)}
+          ${navLink(cur, '/admin/comunidade', 'message', 'Comunidade', 3)}
           <div class="nav-g">Gestão</div>
           ${navLink(cur, '/admin/relatorios', 'chart', 'Relatórios')}
           ${navLink(cur, '/admin/integracoes', 'plug', 'Integrações e LGPD')}
@@ -316,6 +323,8 @@
     'new-signup': () => { S.signup = null; save(); go('/cadastro'); },
     'menu': () => { const s = document.getElementById('side'); if (s) s.classList.toggle('open'); },
     'toggle-phases': () => { S.phases = !S.phases; save(); render(); toast(S.phases ? 'Etiquetas de fase visíveis (F1 · F2 · F3)' : 'Etiquetas de fase ocultas', 'eye'); },
+    'feedback': () => { const path = location.hash.slice(1) || '/'; modal(modalH('Comentar esta tela', 'Seu comentário fica salvo e aparece em Escopo e fases, para a TrendsOn ajustar a proposta.') + `<div class="modal-b stack"><div class="small muted">${icon('pin', 13)} Tela: <b>${esc(document.title.split(' · ')[0] || path)}</b> <code>${esc(path)}</code></div><div class="field"><label>Comentário</label><textarea class="textarea" id="fb-text" placeholder="Ex.: aqui também queremos ver o CRN da nutricionista"></textarea></div><div class="field"><label>Quem está comentando</label><input class="input" id="fb-who" value="${esc(S.fbWho || '')}" placeholder="Ex.: Marcel · Verde Campo"></div></div><div class="modal-f"><button class="btn btn-ghost" data-act="close-modal">Cancelar</button><button class="btn btn-primary" data-act="feedback-save" data-path="${esc(path)}">Salvar comentário</button></div>`); },
+    'feedback-save': (el) => { const t = document.getElementById('fb-text'); if (!t.value.trim()) { t.classList.add('err'); return; } S.fbWho = document.getElementById('fb-who').value.trim(); S.feedback = S.feedback || []; S.feedback.unshift({ path: el.dataset.path, title: document.title.split(' · ')[0], text: t.value.trim(), who: S.fbWho || 'Visitante', at: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }); save(); closeModal(); toast('Comentário salvo. Veja todos em Escopo e fases', 'message'); },
     'reset': () => { if (!confirm('Recomeçar a demonstração do zero? Os dados preenchidos serão apagados.')) return; localStorage.removeItem(STORE_KEY); S = defaults(); App.S = S; tour.end(); go('/'); toast('Demonstração reiniciada', 'refresh'); },
     'tour-next': () => tour.next(), 'tour-prev': () => tour.prev(), 'tour-end': () => tour.end(),
     'journey': (el) => tour.start(el.dataset.id),
@@ -349,6 +358,9 @@
     addPoints(n, why) { S.me.points += n; S.me.lifetime = (S.me.lifetime != null ? S.me.lifetime : S.me.points - n) + n; save(); toast('+' + n + ' pontos · ' + why, 'star'); },
     notify(n) { S.notifs.unshift(Object.assign({ id: 'n' + Date.now(), unread: true }, n)); save(); },
     journeys: [],
+    challenges() { return (S.customChallenges || []).concat(VC.CHALLENGES); },
+    trailsAll() { return VC.TRAILS.concat(S.customTrails || []); },
+    rewards() { return VC.REWARDS.concat(S.customRewards || []).map((r) => (S.rewardStock && S.rewardStock[r.id] != null ? Object.assign({}, r, { stock: S.rewardStock[r.id] }) : r)); },
   };
   document.addEventListener('DOMContentLoaded', render);
 })();

@@ -22,29 +22,37 @@
       [1, 'Filtros por especialidade, Instagram, status e parceiras', 'Nutricionistas parceiras e perfis diferentes', '/admin/nutricionistas'],
       [1, 'Ações em lote: convidar para evento, marcar no RD, exportar planilha', 'Agir sobre a lista encontrada', '/admin/nutricionistas?uf=BA&city=Salvador'],
       [1, 'Ficha completa de cada nutricionista com histórico', 'Saber quem é quem', '/admin/nutricionistas?uf=BA'],
+      [1, 'Mapa de oportunidade: regiões com muitas nutris e pouca ativação', 'Microrregiões e nichos com mais potencial', '/admin/nutricionistas?view=op'],
     ] },
     { g: 'Conteúdo', items: [
       [1, 'Biblioteca de conteúdo semanal na plataforma (com salvos e filtros)', '“Elas recebem conteúdo semanalmente no email delas”', '/app/conteudos'],
       [1, 'Publicação pelo painel, com envio da chamada por e-mail', 'Equipe Verde Campo publica sem depender de TI', '/admin/conteudos'],
       [1, 'Materiais para pacientes com nome e CRN da nutricionista', 'Valor prático para o consultório', '/app/conteudos/c3'],
       [2, 'Trilhas de conhecimento com certificado', '“Trilhas de conhecimento, espécie de minicursos”', '/app/trilhas'],
+      [2, 'Gestão de trilhas no painel: aulas, inscritas, conclusão e certificados', '“Vai ter desafios, vai ter treinamentos”', '/admin/trilhas'],
     ] },
     { g: 'Lançamentos e Instagram', items: [
       [2, 'Envio de produtos: seleção sugerida por região, especialidade e Instagram', '“Saber para quem que eu vou enviar um produto para divulgar esse lançamento”', '/admin/envios'],
+      [2, 'Nova campanha de envio com critérios: região, especialidade, seguidores, parceiras', 'Escolher quem recebe cada lançamento', '/admin/envios'],
       [2, 'Confirmação de endereço pela nutricionista e acompanhamento até a publicação', 'Fechar o ciclo do envio', '/admin/envios/s2'],
       [2, 'Conexão do Instagram (opt-in via Meta) e métricas dos posts com a marca', '“Começar a acompanhar o Instagram delas”', '/admin/instagram'],
+      [2, 'Galeria de posts: favoritar e solicitar direito de uso', 'Galeria da plataforma Natura; direito de uso por 30 dias', '/admin/instagram'],
       [3, 'Análise de comentários por IA (sentimento e assunto)', 'Recurso já usado na plataforma Natura', '/admin/instagram'],
     ] },
     { g: 'Engajamento e comunidade', items: [
       [2, 'Desafios com pontos e validação por hashtag', '“Seria essa gamificação, solucionaria”', '/app/desafios'],
+      [2, 'Gestão no painel: criar desafio, regras de pontos, validar posts, recompensas', 'Equipe Verde Campo opera a gamificação', '/admin/gamificacao'],
       [2, 'Ranking por estado e Brasil, níveis e pontos', 'Manter a comunidade aquecida', '/app/ranking'],
       [2, 'Recompensas com resgate de pontos (permuta de produtos)', '“Bonificar quem tem o melhor desempenho, com uma permuta”', '/app/recompensas'],
       [2, 'Eventos regionais com convite segmentado e confirmação de presença', 'Evento em Salvador', '/admin/eventos'],
-      [3, 'Comunidade / fórum moderado por temas', 'Modelo Boticário: grupos e fórum', '/app/comunidade'],
+      [3, 'Comunidade / fórum por temas, com grupos regionais', '“Essa do Boticário soluciona mais que a da Natura”', '/app/comunidade'],
+      [3, 'Discussão com respostas, resposta oficial e melhor resposta', 'Troca entre nutricionistas com curadoria da marca', '/app/comunidade/f3'],
+      [3, 'Moderação no painel: denúncias, fixar e ocultar', 'Fórum seguro para profissionais de saúde', '/admin/comunidade'],
     ] },
     { g: 'Gestão, dados e LGPD', items: [
       [1, 'Visão geral com indicadores do programa', '“Tudo que acontece na plataforma a gente metrifica”', '/admin'],
-      [1, 'Relatórios exportáveis para a diretoria', 'Apresentação à diretoria em 10/12', '/admin/relatorios'],
+      [1, 'Relatórios exportáveis, com seletor de período', '“Extrair relatórios, gerar exportáveis periódicos”', '/admin/relatorios'],
+      [1, 'Resumo executivo para a diretoria: antes × depois e retorno do investimento', '“A diretoria quer entender o quanto… trouxe de resultado”', '/admin/relatorios?tab=exec'],
       [1, 'Consentimentos LGPD no cadastro, preferências e pedido de exclusão', 'Dados de profissionais de saúde', '/app/perfil?tab=priv'],
       [1, 'Perfis de acesso ao painel (Verde Campo e TrendsOn)', 'Quem opera no dia a dia', '/admin/integracoes'],
       [1, 'Layout responsivo (celular e computador)', 'Nutricionista acessa pelo celular', '/app'],
@@ -58,6 +66,8 @@
     'O jurídico da Verde Campo valida os termos de uso e a política de privacidade?',
     'Quem opera o painel no dia a dia: equipe Verde Campo, TrendsOn ou ambos?',
     'Qual a meta de recadastro nos 3 primeiros meses?',
+    'Quando vocês dizem “temos um Instagram delas”, já existe uma lista com os @ das nutricionistas?',
+    'Gamificação e trilhas entram já no lançamento ou logo após a primeira onda do recadastro?',
     'Há manual de marca atualizado do Espaço Nutri pós-rebranding?',
   ];
 
@@ -83,7 +93,9 @@
             <div><span class="phase f3" style="display:inline-flex !important">F3</span> <b>Evolução.</b> Comunidade e inteligência sobre comentários.</div>
             <p class="muted">Use a chave “Fases” na barra superior para mostrar ou esconder as etiquetas nas telas.</p></div></div>
           <div class="card card-pad"><b>Para alinhar com a Verde Campo</b><ol class="small" style="margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px">${QUESTIONS.map((x) => '<li>' + esc(x) + '</li>').join('')}</ol></div>
-          <div class="card card-pad small muted"><b style="color:var(--ink)">Sobre este mockup</b><p style="margin-top:8px">Protótipo navegável para validação de fluxo e interface. Nomes, números e perfis são fictícios. A plataforma final é exclusiva da Verde Campo e evolui com o feedback do uso.</p></div>
+          <div class="card card-pad own-card"><b>${icon('shield', 16)} A plataforma é da Verde Campo</b><ul class="small" style="margin:10px 0 0 16px;display:grid;gap:6px"><li>Construída sob medida e <b>não revendida</b> a outras marcas.</li><li>Base de nutricionistas e dados pertencem à Verde Campo.</li><li>Evolui por fases, a partir do feedback de uso.</li><li>F2 e F3 podem ser antecipadas conforme a verba de 2027.</li></ul></div>
+          <div class="card card-pad" data-tour="feedback-list"><div class="row" style="justify-content:space-between"><b>${icon('message', 16)} Comentários nas telas</b><span class="tag">${(S().feedback || []).length}</span></div>${(S().feedback || []).length ? `<div class="stack-sm" style="margin-top:12px">${S().feedback.map((f) => `<div class="fb-item"><div class="small muted">${esc(f.who)} · ${esc(f.at)} · <a data-go="${esc(f.path)}">${esc(f.title || f.path)}</a></div><div class="small">${esc(f.text)}</div></div>`).join('')}</div><a class="btn btn-primary btn-sm" style="margin-top:12px;width:100%" href="mailto:?subject=${encodeURIComponent('Feedback do mockup Espaço Nutri')}&body=${encodeURIComponent(S().feedback.map((f) => '[' + (f.title || f.path) + '] ' + f.who + ': ' + f.text).join('\n\n'))}">${icon('mail', 15)} Enviar comentários por e-mail</a>` : `<p class="small muted" style="margin-top:8px">Use “Comentar tela” na barra superior em qualquer tela. Os comentários ficam salvos neste navegador e listados aqui, prontos para enviar à TrendsOn.</p>`}</div>
+          <div class="card card-pad small muted"><b style="color:var(--ink)">Sobre este mockup</b><p style="margin-top:8px">Protótipo navegável para validação de fluxo e interface. Nomes, números e perfis são fictícios; o painel simula o programa em fev/2027, seis semanas após o lançamento.</p></div>
         </div>
       </div></div></div>`;
   });
